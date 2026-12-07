@@ -1,0 +1,38 @@
+{
+  "name": "legal-precedent-rag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agentic RAG with knowledge-graph traceability for legal precedent search (AILA)",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "ingest": "tsx scripts/ingest.ts",
+    "graph": "tsx scripts/build-graph.ts",
+    "sessions": "tsx scripts/generate-sessions.ts",
+    "eval": "tsx scripts/eval.ts",
+    "keepalive": "tsx scripts/keepalive.ts",
+    "models": "tsx scripts/list-models.ts"
+  },
+  "dependencies": {
+    "@google/genai": "3.7.0",
+    "@supabase/supabase-js": "2.120.0",
+    "neo4j-driver": "6.3.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "dotenv": "16.6.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
