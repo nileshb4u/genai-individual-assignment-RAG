@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+# Raw AILA data stays out of git (check the dataset's terms before sharing it)
+data/aila/
+data/cache/
+# Eval runs are regenerated; keep only the ones you copy into reports/final/
+reports/*.json
+reports/*.md
+!reports/final/
