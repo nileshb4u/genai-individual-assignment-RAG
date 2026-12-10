@@ -73,7 +73,8 @@ export function loadAila(dir: string): AilaData {
     const name = path.basename(f).toLowerCase();
     if (folder.includes("casedoc") && /^C\d+$/i.test(base)) cases.push(parseCase(base.toUpperCase(), read(f), f));
     else if (folder.includes("statute") && /^S\d+$/i.test(base)) statutes.push(parseStatute(base.toUpperCase(), read(f), f));
-    else if (/relevance|qrel/.test(name)) qrels.push(...parseQrels(read(f)));
+    // AILA qrels list every query x every doc (~150k lines): append in a loop, a spread would overflow the stack
+    else if (/relevance|qrel/.test(name)) for (const q of parseQrels(read(f))) qrels.push(q);
     else if (/query/.test(name)) for (const q of parseQueries(read(f))) queries.set(q.id, q);
   }
 

@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { goldFor, loadAila, parseQrels, parseQueries, parseStatute, splitOf } from "@/lib/aila";
 
@@ -11,6 +14,16 @@ describe("AILA loader", () => {
     // relevance 0 rows are dropped
     expect(goldFor(data.qrels, "AILA_Q1", "C")).toEqual(["C1"]);
     expect(goldFor(data.qrels, "AILA_Q1", "S")).toEqual(["S1"]);
+  });
+
+  it("loads full-size qrels files (150k lines) without overflowing the stack", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "aila-big-"));
+    const lines: string[] = [];
+    for (let q = 1; q <= 50; q++) for (let c = 1; c <= 3000; c++) lines.push(`AILA_Q${q} Q0 C${c} ${c === q ? 1 : 0}`);
+    fs.writeFileSync(path.join(dir, "relevance_judgments_priorcases.txt"), lines.join("\n"));
+    const big = loadAila(dir);
+    expect(big.qrels).toHaveLength(50);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 
   it("parses statute title and description", () => {
