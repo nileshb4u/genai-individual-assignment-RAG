@@ -5,6 +5,8 @@
  *   npm run ingest                      # everything
  *   npm run ingest -- --limit-cases 300 # quick trial run
  *   npm run ingest -- --skip-upload     # do not copy raw files to Storage
+ *   npm run ingest -- --embed-chunks 1  # embed only each case's first chunk (free-tier quota);
+ *                                       # all chunks are still stored for keyword search
  */
 import fs from "node:fs";
 import { flag, pool } from "./env";
@@ -71,13 +73,20 @@ async function main() {
   const todo = docs.filter((d) => !done.has(d.id));
   console.log(`Chunking + embedding ${todo.length} documents (${done.size} already done)`);
 
+  // Free tier: Gemini caps embedded texts per day, so optionally embed only the first N
+  // chunks of each case (facts + issues). The other chunks are stored without a vector:
+  // keyword search still covers them, and the vector side of hybrid search skips them.
+  const embedChunks = Number(flag("embed-chunks", "0"));
+  if (embedChunks) console.log(`Embedding the first ${embedChunks} chunk(s) of each case; the rest are keyword-only`);
+  const shouldEmbed = (d: AilaDoc, i: number) => d.kind !== "case" || !embedChunks || i < embedChunks;
+
   // Embed ~100 chunks per API call; flush to the DB per group of documents.
   let group: { doc: AilaDoc; chunks: string[] }[] = [];
   let groupSize = 0;
   let processed = 0;
   const flush = async () => {
     if (!group.length) return;
-    const texts = group.flatMap((g) => g.chunks.map((c) => (g.doc.kind === "statute" ? c : `${g.doc.title}\n${c}`)));
+    const texts = group.flatMap((g) => g.chunks.flatMap((c, i) => (shouldEmbed(g.doc, i) ? [g.doc.kind === "statute" ? c : `${g.doc.title}\n${c}`] : [])));
     const vecs = await embed(texts, "RETRIEVAL_DOCUMENT");
     let v = 0;
     const rows = group.flatMap((g) =>
@@ -86,7 +95,7 @@ async function main() {
         kind: g.doc.kind,
         chunk_index,
         content,
-        embedding: toPgVector(vecs[v++]),
+        embedding: shouldEmbed(g.doc, chunk_index) ? toPgVector(vecs[v++]) : null,
       })),
     );
     for (let i = 0; i < rows.length; i += 100) must(await db().from("chunks").upsert(rows.slice(i, i + 100), { onConflict: "doc_id,chunk_index" }), "insert chunks");
@@ -98,8 +107,8 @@ async function main() {
   for (const doc of todo) {
     const chunks = doc.kind === "statute" ? [doc.text.slice(0, 6000)] : chunkText(doc.text);
     group.push({ doc, chunks });
-    groupSize += chunks.length;
-    if (groupSize >= 200) await flush();
+    groupSize += chunks.filter((_, i) => shouldEmbed(doc, i)).length;
+    if (groupSize >= 200 || group.length >= 25) await flush();
   }
   await flush();
   console.log("Ingest complete.");

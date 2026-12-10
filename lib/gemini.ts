@@ -121,8 +121,16 @@ export async function embed(texts: string[], taskType: EmbedTask): Promise<numbe
   return out;
 }
 
-export async function embedQuery(text: string): Promise<number[]> {
-  return (await embed([text], "RETRIEVAL_QUERY"))[0];
+// Same query text -> same vector: saves daily quota when evals compare several systems.
+const queryCache = new Map<string, Promise<number[]>>();
+export function embedQuery(text: string): Promise<number[]> {
+  let p = queryCache.get(text);
+  if (!p) {
+    p = embed([text], "RETRIEVAL_QUERY").then((v) => v[0]);
+    p.catch(() => queryCache.delete(text));
+    queryCache.set(text, p);
+  }
+  return p;
 }
 
 /** Postgres vector literal, e.g. "[0.1,0.2]" (works for vector and halfvec columns). */

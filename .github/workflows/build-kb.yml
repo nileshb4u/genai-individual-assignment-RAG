@@ -17,6 +17,9 @@ on:
       limit_cases:
         description: "ingest: number of non-gold cases to load (0 = all ~3k)"
         default: "300"
+      embed_chunks:
+        description: "ingest: embed only the first N chunks of each case (free-tier daily quota); 0 = all"
+        default: "1"
       zip_file:
         description: "ingest: name of the AILA zip in the aila-raw bucket"
         default: "aila.zip"
@@ -60,7 +63,7 @@ jobs:
 
       - name: Ingest (chunk + embed into Supabase)
         if: inputs.step == 'ingest' || inputs.step == 'all'
-        run: npm run ingest -- --limit-cases "${{ inputs.limit_cases }}" --skip-upload
+        run: npm run ingest -- --limit-cases "${{ inputs.limit_cases }}" --embed-chunks "${{ inputs.embed_chunks }}" --skip-upload
 
       - name: Generate search sessions
         if: inputs.step == 'sessions' || inputs.step == 'all'
