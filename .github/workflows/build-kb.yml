@@ -1,0 +1,81 @@
+# Builds the knowledge base in the cloud (no local machine needed).
+# Run it from GitHub: Actions -> build-kb -> Run workflow.
+# Needs these repository secrets (Settings -> Secrets and variables -> Actions):
+#   GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
+# Optional repository variables (same page, "Variables" tab): GEMINI_CHAT_MODEL, GEMINI_FAST_MODEL
+# The ingest step reads the AILA zip you uploaded to the Supabase Storage bucket "aila-raw".
+name: build-kb
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Which step to run"
+        type: choice
+        default: models
+        options: [models, ingest, sessions, graph, all, eval]
+      limit_cases:
+        description: "ingest: number of non-gold cases to load (0 = all ~3k)"
+        default: "300"
+      zip_file:
+        description: "ingest: name of the AILA zip in the aila-raw bucket"
+        default: "aila.zip"
+      eval_limit:
+        description: "eval: number of test queries (0 = all)"
+        default: "0"
+concurrency: build-kb
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_CHAT_MODEL: ${{ vars.GEMINI_CHAT_MODEL }}
+      GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEO4J_URI: ${{ secrets.NEO4J_URI }}
+      NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+      AILA_DIR: data/aila
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: List Gemini models your key can use
+        if: inputs.step == 'models'
+        run: npm run models
+
+      - name: Get AILA data from Supabase Storage
+        if: inputs.step == 'ingest' || inputs.step == 'all'
+        run: |
+          npm run fetch-aila -- --file "${{ inputs.zip_file }}" --out data/aila.zip
+          mkdir -p data/aila && unzip -q -o data/aila.zip -d data/aila
+          echo "Case files: $(find data/aila -name 'C*.txt' | wc -l), statute files: $(find data/aila -name 'S*.txt' | wc -l)"
+
+      - name: Ingest (chunk + embed into Supabase)
+        if: inputs.step == 'ingest' || inputs.step == 'all'
+        run: npm run ingest -- --limit-cases "${{ inputs.limit_cases }}" --skip-upload
+
+      - name: Generate search sessions
+        if: inputs.step == 'sessions' || inputs.step == 'all'
+        run: npm run sessions
+
+      - name: Build knowledge graph
+        if: inputs.step == 'graph' || inputs.step == 'all'
+        run: npm run graph
+
+      - name: Evaluate
+        if: inputs.step == 'eval'
+        run: npm run eval -- --limit "${{ inputs.eval_limit }}"
+
+      - name: Save eval report
+        if: inputs.step == 'eval' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/
+          if-no-files-found: ignore

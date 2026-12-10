@@ -15,7 +15,8 @@
     "sessions": "tsx scripts/generate-sessions.ts",
     "eval": "tsx scripts/eval.ts",
     "keepalive": "tsx scripts/keepalive.ts",
-    "models": "tsx scripts/list-models.ts"
+    "models": "tsx scripts/list-models.ts",
+    "fetch-aila": "tsx scripts/fetch-aila.ts"
   },
   "dependencies": {
     "@google/genai": "3.7.0",
