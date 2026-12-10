@@ -35,7 +35,9 @@ export async function withRetry<T>(fn: () => Promise<T>, label: string, maxTries
       const retryable = status === 429 || (status !== undefined && status >= 500);
       if (!retryable || attempt >= maxTries) throw err;
       if (status === 429 && /per day|PerDay/i.test(String((err as Error)?.message))) {
-        throw new Error(`Gemini daily free-tier quota used up (${label}). Re-run tomorrow: finished work is kept and skipped.`);
+        const msg = String((err as Error)?.message);
+        const quota = [...msg.matchAll(/"quotaId":"([^"]+)"[^}]*?"quotaValue":"([^"]+)"/g)].map((m) => `${m[1]}=${m[2]}`).join(", ");
+        throw new Error(`Gemini daily quota used up (${label}; ${quota || "see Google AI Studio"}). Re-run after it resets (midnight Pacific time) or enable billing: finished work is kept and skipped.`);
       }
       const hinted = retryDelayMs(err);
       const wait = hinted !== undefined ? hinted + 1000 : delay + Math.random() * 1000;
@@ -119,8 +121,16 @@ export async function embed(texts: string[], taskType: EmbedTask): Promise<numbe
   return out;
 }
 
-export async function embedQuery(text: string): Promise<number[]> {
-  return (await embed([text], "RETRIEVAL_QUERY"))[0];
+// Same query text -> same vector: saves daily quota when evals compare several systems.
+const queryCache = new Map<string, Promise<number[]>>();
+export function embedQuery(text: string): Promise<number[]> {
+  let p = queryCache.get(text);
+  if (!p) {
+    p = embed([text], "RETRIEVAL_QUERY").then((v) => v[0]);
+    p.catch(() => queryCache.delete(text));
+    queryCache.set(text, p);
+  }
+  return p;
 }
 
 /** Postgres vector literal, e.g. "[0.1,0.2]" (works for vector and halfvec columns). */
