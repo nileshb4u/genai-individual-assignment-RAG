@@ -40,7 +40,20 @@ Sample query: *"I have no idea how to find related cases for this filing. Can yo
 | `scripts/` | `ingest` → `sessions` → `graph` → `eval`, plus `keepalive` and `models` |
 | `data/sample/` | 3 synthetic cases in AILA format for tests and dry runs |
 
-## Setup (about 1 hour)
+## Setup without a local machine (Vercel + GitHub Actions)
+
+Vercel serves the app, but its functions time out after a minute, so the one-time KB build runs in
+GitHub Actions (`.github/workflows/build-kb.yml`, up to ~6 h per run):
+
+1. Supabase: run `supabase/migrations/0001_init.sql`, then **Storage → aila-raw → Upload** your AILA zip as `aila.zip`.
+2. GitHub: **Settings → Secrets and variables → Actions** → add `GEMINI_API_KEY`, `SUPABASE_URL`,
+   `SUPABASE_SERVICE_ROLE_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`.
+3. **Actions → build-kb → Run workflow**, in order: `models` → `ingest` → `sessions` → `graph`.
+   Set the `GEMINI_CHAT_MODEL` / `GEMINI_FAST_MODEL` repository variables if `models` shows the defaults are unavailable.
+4. Vercel: import the repo, add the same variables (plus the two model names), deploy.
+5. Later: run `build-kb` with `eval`; the report is attached to the run as `eval-report`.
+
+## Setup on a local machine (about 1 hour)
 
 ### 1. Accounts (all free)
 1. **Gemini API key**: https://aistudio.google.com/apikey
