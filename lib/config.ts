@@ -14,6 +14,8 @@ export const config = {
     fastModel: () => process.env.GEMINI_FAST_MODEL || "gemini-3.5-flash-lite",
     embedModel: () => process.env.GEMINI_EMBED_MODEL || "gemini-embedding-001",
     embedDim: () => Number(process.env.EMBED_DIM || 768),
+    // Embedding tokens per minute to stay under. Free tier allows 30k; raise it if billing is on.
+    embedTpm: () => Number(process.env.GEMINI_EMBED_TPM || 25_000),
   },
   supabase: {
     url: () => required("SUPABASE_URL"),

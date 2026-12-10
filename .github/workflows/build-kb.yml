@@ -2,7 +2,8 @@
 # Run it from GitHub: Actions -> build-kb -> Run workflow.
 # Needs these repository secrets (Settings -> Secrets and variables -> Actions):
 #   GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD
-# Optional repository variables (same page, "Variables" tab): GEMINI_CHAT_MODEL, GEMINI_FAST_MODEL
+# Optional repository variables (same page, "Variables" tab): GEMINI_CHAT_MODEL, GEMINI_FAST_MODEL,
+#   GEMINI_EMBED_TPM (embedding tokens/minute; default 25000 for the free tier)
 # The ingest step reads the AILA zip you uploaded to the Supabase Storage bucket "aila-raw".
 name: build-kb
 on:
@@ -31,6 +32,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_CHAT_MODEL: ${{ vars.GEMINI_CHAT_MODEL }}
       GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL }}
+      GEMINI_EMBED_TPM: ${{ vars.GEMINI_EMBED_TPM }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       NEO4J_URI: ${{ secrets.NEO4J_URI }}
