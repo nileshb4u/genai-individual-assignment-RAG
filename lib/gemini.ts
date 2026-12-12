@@ -2,10 +2,46 @@ import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { config } from "./config";
 
-let client: GoogleGenAI | null = null;
-function ai(): GoogleGenAI {
-  if (!client) client = new GoogleGenAI({ apiKey: config.gemini.apiKey() });
-  return client;
+const clients = new Map<string, GoogleGenAI>();
+function clientFor(key: string): GoogleGenAI {
+  let c = clients.get(key);
+  if (!c) clients.set(key, (c = new GoogleGenAI({ apiKey: key })));
+  return c;
+}
+
+// key index + model -> time its free daily quota resets. Quotas are per project and per model.
+const exhausted = new Map<string, number>();
+const slot = (i: number, model: string) => `${i}|${model}`;
+
+/** Indexes of the keys whose daily quota for `model` is not used up, in order. */
+export function keysAvailable(model: string, now = Date.now()): number[] {
+  return config.gemini.apiKeys().map((_, i) => i).filter((i) => (exhausted.get(slot(i, model)) ?? 0) <= now);
+}
+
+/** Test hook: forget which keys are used up. */
+export function resetKeyState() {
+  exhausted.clear();
+}
+
+/**
+ * Runs a Gemini call with the first key that still has daily quota for `model` (with retries for
+ * rate limits). When a key's daily quota is used up it is skipped until the reset and the next key
+ * is tried; only when every key is used up does the daily-quota error reach the caller.
+ */
+export async function withKeys<T>(model: string, label: string, fn: (ai: GoogleGenAI) => Promise<T>): Promise<T> {
+  const keys = config.gemini.apiKeys();
+  let last: unknown = new Error(`Gemini daily quota used up (${label}; all ${keys.length} API key(s)). Re-run after it resets (midnight Pacific time).`);
+  for (const i of keysAvailable(model)) {
+    try {
+      return await withRetry(() => fn(clientFor(keys[i])), keys.length > 1 ? `${label} [key ${i + 1}]` : label);
+    } catch (err) {
+      if (!isDailyQuotaError(err)) throw err;
+      exhausted.set(slot(i, model), nextQuotaReset());
+      last = err;
+      if (i < keys.length - 1) console.warn(`[gemini] key ${i + 1} daily quota for ${model} used up: switching to the next key`);
+    }
+  }
+  throw last;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -108,14 +144,12 @@ export async function embed(texts: string[], taskType: EmbedTask): Promise<numbe
   for (const idx of planBatches(texts, perRequest)) {
     const batch = idx.map((i) => texts[i]);
     await reserveTokens(batch.reduce((s, t) => s + estimateTokens(t), 0));
-    const res = await withRetry(
-      () =>
-        ai().models.embedContent({
+    const res = await withKeys(config.gemini.embedModel(), `embed ${idx[0]}-${idx[idx.length - 1] + 1}`, (ai) =>
+        ai.models.embedContent({
           model: config.gemini.embedModel(),
           contents: batch,
           config: { taskType, outputDimensionality: config.gemini.embedDim() },
         }),
-      `embed ${idx[0]}-${idx[idx.length - 1] + 1}`,
     );
     const vecs = res.embeddings?.map((e) => e.values ?? []) ?? [];
     if (vecs.length !== batch.length) throw new Error(`Expected ${batch.length} embeddings, got ${vecs.length}`);
@@ -147,8 +181,6 @@ export function nextQuotaReset(now = new Date()): number {
   return r.getTime();
 }
 
-/** Once the chat model's daily quota is used up, calls go straight to the fast model until the reset. */
-let chatQuotaGoneUntil = 0;
 let fallbackEnabled = true;
 /** Evals call this so every answer they score comes from the configured chat model. */
 export function disableChatFallback() {
@@ -180,15 +212,16 @@ export async function generateJSON<S extends z.ZodTypeAny>(
   opts: GenOptions = {},
 ): Promise<{ data: z.infer<S>; usage: Usage }> {
   const wantsChat = opts.model !== "fast";
-  if (wantsChat && Date.now() < chatQuotaGoneUntil && !opts.noFallback && fallbackEnabled) return generateJSON(prompt, schema, { ...opts, model: "fast" });
+  // Every key's chat-model quota used up: go straight to the fast model until the reset.
+  if (wantsChat && !opts.noFallback && fallbackEnabled && keysAvailable(config.gemini.chatModel()).length === 0)
+    return generateJSON(prompt, schema, { ...opts, model: "fast" });
   const model = wantsChat ? config.gemini.chatModel() : config.gemini.fastModel();
   const jsonSchema = z.toJSONSchema(schema) as Record<string, unknown>;
   delete jsonSchema.$schema;
 
   const call = (useSchema: boolean) =>
-    withRetry(
-      () =>
-        ai().models.generateContent({
+    withKeys(model, `generate ${model}`, (ai) =>
+        ai.models.generateContent({
           model,
           contents: prompt,
           config: {
@@ -198,7 +231,6 @@ export async function generateJSON<S extends z.ZodTypeAny>(
             ...(useSchema ? { responseJsonSchema: jsonSchema } : {}),
           },
         }),
-      `generate ${model}`,
     );
 
   const t0 = Date.now();
@@ -206,9 +238,8 @@ export async function generateJSON<S extends z.ZodTypeAny>(
   try {
     res = await call(true);
   } catch (err) {
-    // Chat model's free daily quota used up: keep answering with the fast model (it has its own quota).
+    // Chat model's free daily quota used up on every key: keep answering with the fast model.
     if (wantsChat && !opts.noFallback && fallbackEnabled && isDailyQuotaError(err)) {
-      chatQuotaGoneUntil = nextQuotaReset();
       console.warn(`[gemini] ${model} daily quota used up: falling back to ${config.gemini.fastModel()}`);
       return generateJSON(prompt, schema, { ...opts, model: "fast" });
     }
@@ -237,7 +268,7 @@ export async function generateJSON<S extends z.ZodTypeAny>(
 
 export async function listModels(): Promise<string[]> {
   const names: string[] = [];
-  const pager = await ai().models.list();
+  const pager = await clientFor(config.gemini.apiKeys()[0]).models.list();
   for await (const m of pager) if (m.name) names.push(m.name);
   return names;
 }

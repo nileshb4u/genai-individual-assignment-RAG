@@ -53,6 +53,11 @@ GitHub Actions (`.github/workflows/build-kb.yml`, up to ~6 h per run):
 4. Vercel: import the repo, add the same variables (plus the two model names), deploy.
 5. Later: run `build-kb` with `eval`; the report is attached to the run as `eval-report`.
 
+**More free quota with a second key.** Add a key from another Google account as `GEMINI_API_KEY_2`
+(GitHub secret and Vercel variable; more keys: `_3`, `_4`, ... or a comma-separated `GEMINI_API_KEYS`).
+When a key's free daily quota for a model runs out, the next key takes over until the reset (midnight
+Pacific). Only when every key's chat-model quota is gone does the app answer with the fast model.
+
 ## Setup on a local machine (about 1 hour)
 
 ### 1. Accounts (all free)

@@ -10,6 +10,23 @@ function required(name: string): string {
 export const config = {
   gemini: {
     apiKey: () => required("GEMINI_API_KEY"),
+    /**
+     * All API keys, tried in order: when one key's free daily quota for a model is used up, the next
+     * key takes over. GEMINI_API_KEY first, then GEMINI_API_KEY_2, _3, ... and/or a comma-separated
+     * GEMINI_API_KEYS. Duplicates are dropped.
+     */
+    apiKeys: () => {
+      const keys = [
+        process.env.GEMINI_API_KEY,
+        ...Array.from({ length: 8 }, (_, i) => process.env[`GEMINI_API_KEY_${i + 2}`]),
+        ...(process.env.GEMINI_API_KEYS ?? "").split(","),
+      ]
+        .map((k) => k?.trim())
+        .filter((k): k is string => Boolean(k));
+      const unique = [...new Set(keys)];
+      if (!unique.length) throw new Error("Missing environment variable GEMINI_API_KEY (see .env.example)");
+      return unique;
+    },
     chatModel: () => process.env.GEMINI_CHAT_MODEL || "gemini-3.8-flash",
     fastModel: () => process.env.GEMINI_FAST_MODEL || "gemini-3.5-flash-lite",
     embedModel: () => process.env.GEMINI_EMBED_MODEL || "gemini-embedding-001",
