@@ -4,8 +4,9 @@ import { runAgent } from "@/lib/agent";
 import { persistTrace } from "@/lib/trace";
 
 export const runtime = "nodejs";
-// Several Gemini calls in sequence; allow up to 60s on Vercel.
-export const maxDuration = 60;
+// Several Gemini calls in sequence (free tier: 45-90 s with grading). Vercel Fluid compute allows
+// up to 300 s on every plan; 60 s cut off full-pipeline answers with a 504.
+export const maxDuration = 300;
 
 const Body = z.object({
   question: z.string().min(10).max(8000),
