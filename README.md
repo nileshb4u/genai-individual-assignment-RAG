@@ -105,6 +105,9 @@ Open http://localhost:3000. For Vercel, add the same variables under Project →
 npm run eval
 ```
 Writes `reports/eval-<time>.md` with the ablation table. Copy the run you report into `reports/final/`.
+Resumable on the free tier: finished queries are saved to Supabase Storage (`aila-raw/eval/results.json`), a run
+stops cleanly when a daily Gemini quota runs out, and the next run (after 08:00 UTC) continues. Tables only use
+queries that every system finished, so partial runs stay comparable. `--fresh` starts over.
 
 ### 7. Keep free databases awake
 Add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` as GitHub

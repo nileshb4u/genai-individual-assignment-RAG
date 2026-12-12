@@ -48,6 +48,9 @@ export async function withRetry<T>(fn: () => Promise<T>, label: string, maxTries
   }
 }
 
+/** True for the error withRetry throws when a Gemini daily (per-day) quota is used up. */
+export const isDailyQuotaError = (err: unknown) => /daily quota used up/i.test(String((err as Error)?.message ?? err));
+
 /** L2-normalise so inner product == cosine. Gemini only normalises full-size (3072-d) vectors. */
 export function normalize(v: number[]): number[] {
   const n = Math.sqrt(v.reduce((s, x) => s + x * x, 0)) || 1;

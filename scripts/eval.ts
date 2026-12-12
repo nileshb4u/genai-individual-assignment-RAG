@@ -7,18 +7,24 @@
  *   faithfulness (LLM judge, claim level), phrase usefulness (1-5), citation validity,
  *   latency and tokens.
  *
+ * Resumable across days (Gemini free tier): every finished query is saved to Supabase Storage
+ * (bucket aila-raw, eval/results.json) and skipped on the next run. When a daily quota runs out
+ * the run stops, saves and still writes the report. Systems are compared on the queries that
+ * every system finished ("paired"), so a partial run never compares different query sets.
+ *
  *   npm run eval
  *   npm run eval -- --limit 5 --no-generation
+ *   npm run eval -- --fresh          # ignore saved results and start over
  */
 import fs from "node:fs";
 import { flag } from "./env";
 import { runAgent, type AgentOptions } from "../lib/agent";
 import { config } from "../lib/config";
 import { db, must } from "../lib/db";
-import { embedQuery, generateJSON } from "../lib/gemini";
+import { embedQuery, generateJSON, isDailyQuotaError } from "../lib/gemini";
 import { closeGraph } from "../lib/graph";
 import { meanScores, scoreRanking, type RetrievalScores } from "../lib/metrics";
-import { FaithfulnessSchema, faithfulnessPrompt } from "../lib/prompts";
+import { FaithfulnessSchema, faithfulnessPrompt, type Analysis } from "../lib/prompts";
 import { multiSearch, type Mode } from "../lib/retrieval";
 
 type System =
@@ -34,8 +40,105 @@ const SYSTEMS: System[] = [
   { name: "6. + Corrective grading (full)", kind: "agent", opts: { useGraph: true, useGrading: true, generate: true } },
 ];
 
+export interface AnswerResult {
+  faithful: number;
+  usefulness: number;
+  grounded: number;
+  removed: string[];
+  cited: string[];
+  latencyMs: number;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+export interface Saved {
+  version: 1;
+  /** query id -> system name -> rankings */
+  results: Record<string, Record<string, { cases: string[]; statutes: string[] }>>;
+  /** query id -> analysis shared by systems 4-6 */
+  analyses: Record<string, Analysis>;
+  answers: Record<string, AnswerResult>;
+}
+
+const STORE_PATH = "eval/results.json";
+const empty = (): Saved => ({ version: 1, results: {}, analyses: {}, answers: {} });
+
+async function load(): Promise<Saved> {
+  const { data, error } = await db().storage.from(config.supabase.bucket()).download(STORE_PATH);
+  if (error || !data) return empty();
+  try {
+    return { ...empty(), ...(JSON.parse(await data.text()) as Saved) };
+  } catch {
+    return empty();
+  }
+}
+
+async function save(s: Saved) {
+  const { error } = await db()
+    .storage.from(config.supabase.bucket())
+    .upload(STORE_PATH, Buffer.from(JSON.stringify(s)), { upsert: true, contentType: "application/json" });
+  if (error) console.warn(`could not save progress: ${error.message}`);
+}
+
 const fmt = (x: number) => x.toFixed(3);
+const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const pct = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.floor(p * xs.length))] ?? 0;
+
+/** Markdown report from saved rankings. Exported for tests. */
+export function buildReport(
+  saved: Saved,
+  queryIds: string[],
+  systemNames: string[],
+  gold: (qid: string, prefix: "C" | "S") => string[],
+  header: string,
+): string {
+  const keys = ["R@5", "R@10", "R@20", "P@10", "MRR", "MAP", "nDCG@10"] as const;
+  const withCases = queryIds.filter((q) => gold(q, "C").length);
+  const paired = withCases.filter((q) => systemNames.every((s) => saved.results[q]?.[s]));
+
+  const table = (prefix: "C" | "S", qids: string[]) => {
+    const lines = [`| System | n | ${keys.join(" | ")} |`, `|---|---|${keys.map(() => "---").join("|")}|`];
+    for (const s of systemNames) {
+      const rows: RetrievalScores[] = [];
+      for (const q of qids) {
+        const r = saved.results[q]?.[s];
+        const g = gold(q, prefix);
+        if (r && g.length) rows.push(scoreRanking(prefix === "C" ? r.cases : r.statutes, g));
+      }
+      const m = meanScores(rows);
+      lines.push(`| ${s} | ${rows.length} | ${keys.map((k) => (rows.length ? fmt(m[k]) : "-")).join(" | ")} |`);
+    }
+    return lines.join("\n");
+  };
+
+  const answers = paired.map((q) => saved.answers[q]).filter(Boolean) as AnswerResult[];
+  const allAnswers = withCases.map((q) => saved.answers[q]).filter(Boolean) as AnswerResult[];
+  const ans = answers.length ? answers : allAnswers;
+  const lat = ans.map((a) => a.latencyMs);
+
+  return `${header}
+
+Coverage: ${paired.length} of ${withCases.length} test queries finished on all ${systemNames.length} systems (the tables below use only these, so every system is scored on the same queries).
+
+## Prior-case retrieval
+${table("C", paired)}
+
+## Statute retrieval
+${table("S", paired)}
+
+## Answer quality (full system, n = ${ans.length})
+| Metric | Value |
+|---|---|
+| Faithfulness (supported claims, LLM judge) | ${fmt(avg(ans.map((a) => a.faithful)))} |
+| Search-phrase usefulness (1-5, LLM judge) | ${avg(ans.map((a) => a.usefulness)).toFixed(2)} |
+| Grounded case citations (before verifier) | ${fmt(avg(ans.map((a) => a.grounded)))} |
+| Unsupported ids removed by verifier | ${ans.reduce((s, a) => s + a.removed.length, 0)} |
+| Latency mean / p95 | ${(avg(lat) / 1000).toFixed(1)} s / ${(pct(lat, 0.95) / 1000).toFixed(1)} s |
+| Tokens per answer (in / out) | ${Math.round(avg(ans.map((a) => a.tokensIn)))} / ${Math.round(avg(ans.map((a) => a.tokensOut)))} |
+
+Note: the judge is the same model family as the generator, so judge scores may be optimistic. Spot-check a sample by hand.
+`;
+}
 
 async function main() {
   const limit = Number(flag("limit", "0"));
@@ -45,103 +148,103 @@ async function main() {
   const qrels = must(await db().from("qrels").select("query_id, doc_id"), "qrels") as { query_id: string; doc_id: string }[];
   const gold = (qid: string, p: string) => qrels.filter((r) => r.query_id === qid && r.doc_id.startsWith(p)).map((r) => r.doc_id);
   const systems = SYSTEMS.filter((s) => (s.kind === "agent" && s.opts.useGraph ? config.neo4j.enabled() : true));
-  console.log(`Evaluating ${queries.length} held-out queries on ${systems.length} systems`);
 
-  const caseScores = new Map<string, RetrievalScores[]>();
-  const statuteScores = new Map<string, RetrievalScores[]>();
-  const gen = { faithful: [] as number[], usefulness: [] as number[], grounded: [] as number[], removed: 0, latency: [] as number[], tokensIn: [] as number[], tokensOut: [] as number[] };
-  const perQuery: unknown[] = [];
+  const saved = flag("fresh") === "true" ? empty() : await load();
+  const done = (q: string) =>
+    systems.every((s) => saved.results[q]?.[s.name]) && (!withGeneration || Boolean(saved.answers[q]));
+  console.log(`Evaluating ${queries.length} held-out queries on ${systems.length} systems (${queries.filter((q) => done(q.id)).length} already done)`);
+
+  let stopped = "";
+  let generationBlocked = false; // chat-model daily quota used up: keep doing retrieval only
+  const chatLabel = `generate ${config.gemini.chatModel()}`;
 
   for (const q of queries) {
+    if (stopped) break;
     const goldCases = gold(q.id, "C");
     const goldStatutes = gold(q.id, "S");
-    if (!goldCases.length) continue;
-    const row: Record<string, unknown> = { query: q.id, goldCases };
+    if (!goldCases.length || done(q.id)) continue;
+    saved.results[q.id] ??= {};
 
     for (const s of systems) {
+      const generates = s.kind === "agent" && s.opts.generate && withGeneration && !generationBlocked;
+      if (saved.results[q.id][s.name] && !(generates && !saved.answers[q.id])) continue;
       try {
-        let rankedCases: string[];
-        let rankedStatutes: string[];
+        let cases: string[];
+        let statutes: string[];
         if (s.kind === "baseline") {
           const emb = await embedQuery(q.text);
-          rankedCases = (await multiSearch([{ text: q.text, emb }], "case", s.mode, 60)).ranked;
-          rankedStatutes = (await multiSearch([{ text: q.text, emb }], "statute", s.mode, 20)).ranked;
+          cases = (await multiSearch([{ text: q.text, emb }], "case", s.mode, 60)).ranked;
+          statutes = (await multiSearch([{ text: q.text, emb }], "statute", s.mode, 20)).ranked;
         } else {
-          const opts = { ...s.opts, generate: s.opts.generate && withGeneration };
-          const r = await runAgent(q.text, opts);
-          rankedCases = r.rankedCases;
-          rankedStatutes = r.rankedStatutes;
+          const r = await runAgent(q.text, { ...s.opts, generate: Boolean(generates), analysis: saved.analyses[q.id] });
+          saved.analyses[q.id] ??= r.analysis;
+          cases = r.rankedCases;
+          statutes = r.rankedStatutes;
           if (r.answer && r.verification) {
             const ctx = r.context.map((c) => `[${c.hit.docId} #${c.hit.chunkId}] ${c.hit.content.slice(0, 1200)}`).join("\n\n");
             const judge = await generateJSON(faithfulnessPrompt(JSON.stringify(r.answer, null, 1), ctx), FaithfulnessSchema, { model: "chat", temperature: 0 });
             const claims = judge.data.claims;
-            const faithful = claims.length ? claims.filter((c) => c.supported).length / claims.length : 1;
-            gen.faithful.push(faithful);
-            gen.usefulness.push(judge.data.phrase_usefulness);
-            gen.grounded.push(r.verification.groundedCaseRatio);
-            gen.removed += r.verification.removed.length;
-            gen.latency.push(r.latencyMs);
-            gen.tokensIn.push(r.usage.reduce((a, u) => a + u.inputTokens, 0));
-            gen.tokensOut.push(r.usage.reduce((a, u) => a + u.outputTokens, 0));
-            row.answer = { faithful, usefulness: judge.data.phrase_usefulness, cited: r.answer.similar_cases.map((c) => c.case_id), removed: r.verification.removed };
+            saved.answers[q.id] = {
+              faithful: claims.length ? claims.filter((c) => c.supported).length / claims.length : 1,
+              usefulness: judge.data.phrase_usefulness,
+              grounded: r.verification.groundedCaseRatio,
+              removed: r.verification.removed,
+              cited: r.answer.similar_cases.map((c) => c.case_id),
+              latencyMs: r.latencyMs,
+              tokensIn: r.usage.reduce((a, u) => a + u.inputTokens, 0),
+              tokensOut: r.usage.reduce((a, u) => a + u.outputTokens, 0),
+            };
           }
         }
-        const sc = scoreRanking(rankedCases, goldCases);
-        caseScores.set(s.name, [...(caseScores.get(s.name) ?? []), sc]);
-        if (goldStatutes.length) statuteScores.set(s.name, [...(statuteScores.get(s.name) ?? []), scoreRanking(rankedStatutes, goldStatutes)]);
-        row[s.name] = { top10: rankedCases.slice(0, 10), ...sc };
-        console.log(`${q.id} | ${s.name.padEnd(32)} R@10 ${fmt(sc["R@10"])} MRR ${fmt(sc.MRR)}`);
+        saved.results[q.id][s.name] = { cases: cases.slice(0, 60), statutes: statutes.slice(0, 20) };
+        const sc = scoreRanking(cases, goldCases);
+        const st = goldStatutes.length ? ` | statutes R@10 ${fmt(scoreRanking(statutes, goldStatutes)["R@10"])}` : "";
+        console.log(`${q.id} | ${s.name.padEnd(32)} R@10 ${fmt(sc["R@10"])} MRR ${fmt(sc.MRR)}${st}`);
       } catch (err) {
-        console.warn(`${q.id} | ${s.name}: ${String(err).slice(0, 160)}`);
+        if (isDailyQuotaError(err) && generates && String(err).includes(chatLabel)) {
+          // Answers need the chat model; retrieval does not. Keep going without answers.
+          console.warn(`${q.id} | chat-model daily quota used up: continuing with retrieval only (answers resume on the next run)`);
+          generationBlocked = true;
+          if (!saved.results[q.id][s.name]) {
+            const r = await runAgent(q.text, { ...s.opts, generate: false, analysis: saved.analyses[q.id] }).catch((e) => {
+              if (isDailyQuotaError(e)) stopped = String(e);
+              return null;
+            });
+            if (r) saved.results[q.id][s.name] = { cases: r.rankedCases.slice(0, 60), statutes: r.rankedStatutes.slice(0, 20) };
+          }
+          if (stopped) break;
+        } else if (isDailyQuotaError(err)) {
+          stopped = String(err);
+          break;
+        } else {
+          console.warn(`${q.id} | ${s.name}: ${String(err).slice(0, 160)}`);
+        }
       }
     }
-    perQuery.push(row);
+    await save(saved);
   }
 
-  const table = (scores: Map<string, RetrievalScores[]>) => {
-    const keys = ["R@5", "R@10", "R@20", "P@10", "MRR", "MAP", "nDCG@10"] as const;
-    const lines = [`| System | n | ${keys.join(" | ")} |`, `|---|---|${keys.map(() => "---").join("|")}|`];
-    for (const [name, rows] of scores) {
-      const m = meanScores(rows);
-      lines.push(`| ${name} | ${rows.length} | ${keys.map((k) => fmt(m[k])).join(" | ")} |`);
-    }
-    return lines.join("\n");
-  };
-  const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+  if (stopped) console.warn(`\nStopped early: ${stopped.slice(0, 220)}\nProgress is saved; run eval again after the quota resets (08:00 UTC) to continue.\n`);
 
-  const md = `# Evaluation report (${new Date().toISOString()})
+  const header = `# Evaluation report (${new Date().toISOString()})
 
-Held-out test queries: ${queries.length}. Gold labels: AILA relevance judgments. Chat model: ${config.gemini.chatModel()}, fast model: ${config.gemini.fastModel()}, embeddings: ${config.gemini.embedModel()} (${config.gemini.embedDim()}-d).
-
-## Prior-case retrieval
-${table(caseScores)}
-
-## Statute retrieval
-${table(statuteScores)}
-
-## Answer quality (full system)
-| Metric | Value |
-|---|---|
-| Faithfulness (supported claims, LLM judge) | ${fmt(avg(gen.faithful))} |
-| Search-phrase usefulness (1-5, LLM judge) | ${avg(gen.usefulness).toFixed(2)} |
-| Grounded case citations (before verifier) | ${fmt(avg(gen.grounded))} |
-| Unsupported ids removed by verifier | ${gen.removed} |
-| Latency mean / p95 | ${(avg(gen.latency) / 1000).toFixed(1)} s / ${(pct(gen.latency, 0.95) / 1000).toFixed(1)} s |
-| Tokens per answer (in / out) | ${Math.round(avg(gen.tokensIn))} / ${Math.round(avg(gen.tokensOut))} |
-
-Note: the judge is the same model family as the generator, so judge scores may be optimistic. Spot-check a sample by hand.
-`;
+Held-out test queries: ${queries.length}. Gold labels: AILA relevance judgments. Chat model: ${config.gemini.chatModel()}, fast model: ${config.gemini.fastModel()}, embeddings: ${config.gemini.embedModel()} (${config.gemini.embedDim()}-d).`;
+  const md = buildReport(saved, queries.map((q) => q.id), systems.map((s) => s.name), gold, header);
   fs.mkdirSync("reports", { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   fs.writeFileSync(`reports/eval-${stamp}.md`, md);
-  fs.writeFileSync(`reports/eval-${stamp}.json`, JSON.stringify({ perQuery, generation: gen }, null, 2));
+  fs.writeFileSync(`reports/eval-${stamp}.json`, JSON.stringify(saved, null, 2));
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   console.log(md);
   console.log(`Saved reports/eval-${stamp}.md`);
   await closeGraph();
 }
 
-main().catch(async (e) => {
-  console.error(e);
-  await closeGraph();
-  process.exit(1);
-});
+// Run only as a script, not when a test imports buildReport.
+if (process.argv[1]?.endsWith("eval.ts")) {
+  main().catch(async (e) => {
+    console.error(e);
+    await closeGraph();
+    process.exit(1);
+  });
+}

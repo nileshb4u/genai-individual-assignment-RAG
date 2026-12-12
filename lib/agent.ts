@@ -1,5 +1,5 @@
 import { config } from "./config";
-import { embed, generateJSON, type Usage } from "./gemini";
+import { embed, embedQuery, generateJSON, type Usage } from "./gemini";
 import { leadChunks } from "./db";
 import {
   leadsFromIssues,
@@ -40,6 +40,7 @@ export interface AgentOptions {
   useGraph?: boolean;
   useGrading?: boolean; // CRAG-style relevance check + one corrective re-query
   generate?: boolean; // false = retrieval only (for retrieval evals)
+  analysis?: Analysis; // reuse an earlier analysis of the same question (evals: same sub-queries for every system)
 }
 
 export interface AgentResult {
@@ -77,6 +78,7 @@ export async function runAgent(question: string, opts: AgentOptions = {}): Promi
     steps,
     "analyse",
     async () => {
+      if (opts.analysis) return opts.analysis;
       const r = await generateJSON(analysisPrompt(question), AnalysisSchema, { model: "fast" });
       usage.push(r.usage);
       return r.data;
@@ -86,7 +88,8 @@ export async function runAgent(question: string, opts: AgentOptions = {}): Promi
 
   const queryTexts = [analysis.matter_summary, ...analysis.sub_queries, question.slice(0, 2000)];
   const statuteText = `${analysis.matter_summary} ${analysis.provisions.join(" ")}`;
-  const embs = await embed([...queryTexts, statuteText], "RETRIEVAL_QUERY");
+  // Cached per text, so systems that share an analysis do not embed the same sub-queries again.
+  const embs = await Promise.all([...queryTexts, statuteText].map(embedQuery));
   const queries = queryTexts.map((text, i) => ({ text, emb: embs[i] }));
   const statuteQuery = [{ text: statuteText, emb: embs[embs.length - 1] }];
 
