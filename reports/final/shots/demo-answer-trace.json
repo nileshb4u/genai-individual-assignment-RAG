@@ -1,0 +1,1619 @@
+{
+  "traceId": "1dcdf26c-a4a9-4157-b53a-f9767372c7cd",
+  "answer": {
+    "summary": "The matter involves an appeal against conviction under Section 304B of the Indian Penal Code [S48] for dowry death caused by burn injuries within seven years of marriage. Key issues include establishing harassment for dowry 'soon before death' to invoke statutory presumptions under Section 304B IPC and Section 113B of the Evidence Act [C363], rebutting defence claims of accidental death, and evaluating the evidentiary value and reliability of a dying declaration recorded by a medical professional [C56, C97].",
+    "search_phrases": [
+      {
+        "phrase": "section 498a and section 304b ipc dowry death",
+        "why": "Proven to be the most productive query in similar dowry death matters, identifying key precedents on statutory ingredients and cruelty.",
+        "source_ids": [
+          "SES-AILA_Q8-1",
+          "S48"
+        ]
+      },
+      {
+        "phrase": "section 498a ipc 304b ipc dowry harassment",
+        "why": "Targets cases dealing directly with persistent dowry harassment and cruelty culminating in matrimonial death.",
+        "source_ids": [
+          "SES-AILA_Q8-2",
+          "C363"
+        ]
+      },
+      {
+        "phrase": "dowry death definition and ingredients 304b ipc",
+        "why": "Surfaces authorities defining the legal requisites of Section 304B IPC, including abnormal death within seven years and demands soon before death.",
+        "source_ids": [
+          "SES-AILA_Q8-3",
+          "C363",
+          "S48"
+        ]
+      },
+      {
+        "phrase": "definition of dowry valuable security marriage connection",
+        "why": "Surfaces jurisprudence interpreting whether demands for money to start a business constitute dowry in connection with marriage.",
+        "source_ids": [
+          "SES-AILA_Q8-2"
+        ]
+      },
+      {
+        "phrase": "dying declaration doctor certificate burn injuries fit state of mind",
+        "why": "Crucial for addressing the defence objection to the doctor's dying declaration where the deceased suffered severe burn injuries.",
+        "source_ids": [
+          "C56",
+          "C97",
+          "C107"
+        ]
+      },
+      {
+        "phrase": "soon before death presumption 113b evidence act dowry death",
+        "why": "Directly targets the temporal proximity requirement of dowry harassment 'soon before death' and statutory presumptions.",
+        "source_ids": [
+          "C363",
+          "S48"
+        ]
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "C363",
+        "why_relevant": "Sets out the four essential conditions to raise the presumption of dowry death under Section 113B of the Evidence Act and Section 304B IPC, expressly clarifying the scope of 'soon before her death'.",
+        "chunk_ids": [
+          6793,
+          6794
+        ]
+      },
+      {
+        "case_id": "C56",
+        "why_relevant": "Analyzes the evidentiary value and validity of dying declarations in severe burn injury cases (85% burns), focusing on doctor certification and the declarant's fit state of mind.",
+        "chunk_ids": [
+          1418,
+          1419
+        ]
+      },
+      {
+        "case_id": "C97",
+        "why_relevant": "Directly addresses defence arguments regarding the unreliability of a dying declaration recorded by a doctor when the deceased had suffered fatal burn injuries.",
+        "chunk_ids": [
+          2076
+        ]
+      },
+      {
+        "case_id": "C107",
+        "why_relevant": "Examines a matrimonial burn death case where the prosecution relied on dying declarations certified by a doctor as to mental fitness.",
+        "chunk_ids": [
+          2397,
+          2399
+        ]
+      },
+      {
+        "case_id": "C154",
+        "why_relevant": "Considers whether lack of specific doctor endorsements directly on the declaration vitiates the dying declaration where consciousness is established.",
+        "chunk_ids": [
+          3236,
+          3245
+        ]
+      },
+      {
+        "case_id": "C80",
+        "why_relevant": "Elaborates core evidentiary principles governing the appreciation and reliability of uncorroborated dying declarations and doctor attestations.",
+        "chunk_ids": [
+          1831,
+          1855
+        ]
+      }
+    ],
+    "statutes": [
+      {
+        "statute_id": "S48",
+        "why_relevant": "Substantive provision defining dowry death within seven years of marriage and setting the minimum mandatory punishment of seven years imprisonment."
+      },
+      {
+        "statute_id": "S193",
+        "why_relevant": "Defines and penalizes giving, taking, or abetting dowry under the Dowry Prohibition Act, relevant for interpreting the scope of dowry demands."
+      },
+      {
+        "statute_id": "S115",
+        "why_relevant": "Governs the recording of statements and confessions before a Magistrate, relevant when comparing doctor-recorded statements to judicial declarations."
+      },
+      {
+        "statute_id": "S43",
+        "why_relevant": "Defines murder under the Penal Code, relevant if the alternative or underlying charge involves homicidal burning."
+      }
+    ],
+    "lessons_from_past_sessions": [
+      "General sentencing and generic narrative queries such as 'dowry death cruelty conviction 7 years rigorous imprisonment' or 'appeal against conviction wife death poison demand for money' failed completely and returned zero results [SES-AILA_Q8-1, SES-AILA_Q8-2].",
+      "Targeted statutory combinations like 'section 498a and section 304b ipc dowry death' yielded the highest number of directly relevant cases [SES-AILA_Q8-1].",
+      "Querying specific legal elements like 'definition of dowry valuable security marriage connection' proved highly successful for evaluating financial demands made post-marriage [SES-AILA_Q8-2]."
+    ],
+    "next_steps": [
+      "Search specifically for Supreme Court interpretations of whether demands for business setup capital constitute 'dowry' under Section 2 of the Dowry Prohibition Act and Section 304B IPC.",
+      "Retrieve authorities specifically dealing with accidental death defences in kitchen/stove burn cases under Section 304B IPC.",
+      "Review Constitution Bench principles on whether a doctor's endorsement alone suffices to validate a dying declaration without a Magistrate's recording."
+    ],
+    "confidence": "high",
+    "caveats": [
+      "The sources contain extensive jurisprudence on Section 304B IPC and dying declarations, but specific rulings on whether demands for business capital constitute dowry require further targeted queries.",
+      "Section 113B of the Indian Evidence Act is discussed extensively in chunk C363 but is not provided as an independent statute source id in the provided materials."
+    ]
+  },
+  "verification": {
+    "removed": [],
+    "groundedCaseRatio": 1
+  },
+  "analysis": {
+    "intent": "search_phrases",
+    "matter_summary": "The appellant was convicted under Section 304B of the IPC for the dowry death of his wife by burn injuries within four years of marriage. The prosecution relies on the testimony of the deceased's father regarding persistent dowry demands and harassment, while the defence contends that the incident was accidental, that demands were not made soon before death, and that the dying declaration is unreliable.",
+    "legal_issues": [
+      "dowry death",
+      "soon before death",
+      "reliability of dying declaration",
+      "accidental death rebuttal",
+      "presumption as to dowry death"
+    ],
+    "provisions": [
+      "Section 304B IPC",
+      "Section 498A IPC",
+      "Section 113B Indian Evidence Act",
+      "Section 32 Indian Evidence Act"
+    ],
+    "sub_queries": [
+      "dowry death soon before death essential ingredients",
+      "reliability of dying declaration burn injuries doctor",
+      "rebuttal of presumption under section 113b evidence act",
+      "accidental burn death matrimonial home defence burden"
+    ]
+  },
+  "sources": [
+    {
+      "docId": "C107",
+      "chunkId": 2397,
+      "kind": "case",
+      "how": [
+        "vector#6",
+        "vector#8",
+        "vector#16",
+        "vector#5",
+        "vector#19",
+        "vector#3",
+        "C107 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "Babu Ram and Others v State of Punjab Supreme Court of India 5 March 1998 Cr.A. No. 121 of 1991 (From the Judgment and Order Dt. 29 November 1990 of the Punjab and Haryana High Court in Cr. As. Nos. 138-DBA of 1989 and 389-DB of 1988) The Judgment was delivered by: NANAVATI, J. 1. The three appellants were tried in the Court of Sessions, Bhatinda in Sessions Case No. 73 of 1987 for the offence punishable u/s. 302 read with S. 34 IPC. The charge against them was that Appellant 2-Krishna Devi, the mother-in-law of Santosh Rani, poured kerosene on her and Babu Ram, the father-in-law, threw a lighted matchstick on her and when Santosh Rani was trying to run out of the room, her husband - Rajinde"
+    },
+    {
+      "docId": "C107",
+      "chunkId": 2399,
+      "kind": "case",
+      "how": [
+        "keyword#11",
+        "C107 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "has also stated that he had enquired from the doctor whether she was in a fit state of mind and after Doctor Garg certified her to be so and finding her fit he had recorded the statement. 5. We, therefore, see no reason to doubt the genuineness of the dying declaration Ex. PG/1. The second dying declaration Ex. PH was recorded by ASI Jagdish Singh, sometime after the dying declaration Ex. PG/1 was recorded by the Judicial Magistrate. In that dying declaration also, Santosh Rani had given the same version. In fact, it was recorded as the first information report and subsequently treated as dying declaration after she had died. We are, therefore, of the opinion that the High Court was right in"
+    },
+    {
+      "docId": "C363",
+      "chunkId": 6794,
+      "kind": "case",
+      "how": [
+        "keyword#1",
+        "keyword#6",
+        "keyword#3"
+      ],
+      "excerpt": "under Section 113-B of the Evidence Act with respect to dowry death can be raised only on the proof of the following four essential conditions: (1) The woman was subjected to cruelty or harassment, (2) by the husband or his relatives; (3) For or in connection with any demand for dowry; (4) soon before her death. Refer Kaliyaperumal vs. State of Tamil Nadu, 2004 (9) SCC 157 [AIR 2003 SC 3828 2003 Indlaw SC 665]. 26. Section 113-B of the Evidence Act reads as under: 113B. Presumption as to dowry death.-When the question is whether a person has committed the dowry death of a woman and it is shown that soon before her death such woman has been subjected by such person to cruelty or harassment fo"
+    },
+    {
+      "docId": "C363",
+      "chunkId": 6793,
+      "kind": "case",
+      "how": [
+        "keyword#2",
+        "keyword#7",
+        "keyword#4"
+      ],
+      "excerpt": "articles. The evidence of torture is also clear from the fact that the deceased was not provided food and as such she had become weak that too at the time when she was in the 7th month of pregnancy. 24. Section 304-B IPC relates to dowry death, which reads as follows: 304B. Dowry death.--(1) Where the death of a woman is caused by any burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or any relative of her husband for, or in connection with, any demand for dowry, such death shall be called \"dowry death\", and such husband or relative "
+    },
+    {
+      "docId": "C233",
+      "chunkId": 4845,
+      "kind": "case",
+      "how": [
+        "keyword#26",
+        "vector#16",
+        "keyword#36",
+        "vector#9",
+        "vector#12",
+        "C233 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "Kewal Krishan v State Of Punjab Supreme Court of India 23 January 2008 Appeal (crl.) 812 of 2006 The Order of the Court was as follows : 1. Accused-appellant Kewal Krishan along with her sister Vijay Kumari was convicted and sentenced to undergo R.I. for ten years under Section 304-B/34 IPC. He was further sentenced to undergo R.I. for five years and a fine of Rs.5000/- in default of payment of fine to undergo further R.I. for two years under Section 306/34 IPC. He was also sentenced to undergo R.I. for two years and a fine of Rs.2000/- in default of payment of fine to undergo further R.I. for 6 months under Section 498-A/34 IPC. Vijay Kumari, convict-accused was sentenced to undergo R.I. fo"
+    },
+    {
+      "docId": "C148",
+      "chunkId": 3160,
+      "kind": "case",
+      "how": [
+        "vector#9",
+        "vector#3",
+        "vector#5",
+        "vector#13",
+        "vector#14",
+        "vector#6",
+        "C148 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "State of Punjab v Gian Kaur and Another Supreme Court of India 5 March 1998 Cr.A. No. 122 of 1991 (Cri. A. No. 13-DB of 1987, D/- 19 July 1988 (Punj & Har).), Dt. 5 March 1998. The Judgment was delivered by : G. T. Nanavati, J. 1. The State has filed t his appeal against the judgment of the Punjab & Haryana High Court in Criminal Appeal No. 13/87. The High Court acquitted both the respondents for the offence punishable under Section 302 read with Section 34 IPC. 2. Both the respondents along with two others were tried for causing death of Rita, Respondents Gian Kaur, Balvinder kaur, Darshan lal and Balbir were the mother-inlaw, sister-in-law, father-in-law and husband respectively of Rita (d"
+    },
+    {
+      "docId": "C56",
+      "chunkId": 1418,
+      "kind": "case",
+      "how": [
+        "keyword#19",
+        "keyword#1",
+        "keyword#13",
+        "keyword#9",
+        "C56 -[ABOUT]-> Issue \"dying declaration\""
+      ],
+      "excerpt": "to make statement. He also contended that PW.11 had failed to ensure before the recording of the said dying declaration that the deceased was in a fit mental condition to make the said statement. 8. In the absence of any such certificate by recording authority it is contended that the dying declaration cannot be relied upon. So far as the position of law in regard to the admissibility of the dying declaration which is not certified by the doctor, the same is now settled by a Constitution Bench judgment of this Court reported in Laxman vs. State of Maharashtra, (JT 2002 (6) 313)2002 Indlaw SC 1921 wherein overruling the judgment of this Court in Laxmi(Smt.) vs. Om Prakash and others (2001 (6)"
+    },
+    {
+      "docId": "C56",
+      "chunkId": 1419,
+      "kind": "case",
+      "how": [
+        "keyword#4",
+        "keyword#15",
+        "keyword#18",
+        "C56 -[ABOUT]-> Issue \"dying declaration\""
+      ],
+      "excerpt": "by the doctor as to the condition of the declaring to make the dying declaration. Be that as it may, so far as this case is concerned, that question does not arise because in the instant case PW.19, 9. Dr. Ashok Sharma though not a doctor who treated the deceased but being the duty doctor when summoned came and examined the deceased and noted in the dying declaration itself as to the capacity of the deceased to make a dying declaration. That apart from the narration of the questions and answers in the dying declaration it is clear that the deceased was in a fit state of mind to make the statement. But the learned counsel for the appellant contended that we should examine the contents of the "
+    },
+    {
+      "docId": "C431",
+      "chunkId": 7877,
+      "kind": "case",
+      "how": [
+        "vector#4",
+        "vector#19",
+        "keyword#120",
+        "vector#2",
+        "vector#5"
+      ],
+      "excerpt": "State of Maharashtra v Hemant Kawadu Chauriwal Etc Supreme Court of India 16 December 2015 Criminal Appeal Nos. 1828 - 1829 of 2013 The Judgment was delivered by : Pinaki Chandra Ghose, J. 1. These appeals, by special leave, have been directed against the judgment and order dated 2.07.2012 passed by the High Court of Judicature at Bombay, Nagpur Bench, Nagpur, in Criminal Appeal Nos.53 of 2007 and 70 of 2007. Criminal Appeal No.53 of 2007 was filed by accused No.1, who was husband of the deceased and Criminal Appeal No.70 of 2007 was filed by accused No.4, who was the mother-in-law of the deceased. Both these accused are respondents herein. Apart from the above two accused, there were three "
+    },
+    {
+      "docId": "C80",
+      "chunkId": 1831,
+      "kind": "case",
+      "how": [
+        "keyword#8",
+        "keyword#2",
+        "keyword#5",
+        "keyword#6",
+        "C167 and C80 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)"
+      ],
+      "excerpt": "a charge under Section 302/34 IPC, seeks reversal of the impugned judgment and invites this court to record a finding of guilty based on the singular evidence of dying declaration made by the victim. The law is well settled: dying declaration is admissible in evidence. The admissibility is founded on principle of necessity. A dying declaration, if found reliable, can form the basis of conviction. A court of facts is not excluded from acting upon an uncorroborated dying declaration for finding conviction. A dying declaration, as a piece of evidence, stands on the same footing as any other piece of evidence. It has to be judged and appreciated in the light of the surrounding circumstances and "
+    },
+    {
+      "docId": "C80",
+      "chunkId": 1855,
+      "kind": "case",
+      "how": [
+        "keyword#6",
+        "keyword#10",
+        "keyword#19",
+        "C167 and C80 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)"
+      ],
+      "excerpt": "excluded the same from consideration for failure of the investigating officer to get the dying declaration attested by the doctor who was alleged to be present in the hospital or anyone else present. 36. A dying declaration made to a police officer is admissible in evidence, however, the practice of dying declaration being recorded by investigating officer has been discouraged and this Court has urged the investigating officers availing the services of Magistrate for recording dying declaration if it was possible to do so and the only exception is when the deceased was in such a precarious condition that there was no other alternative left except the statement being recorded by the investiga"
+    },
+    {
+      "docId": "C154",
+      "chunkId": 3236,
+      "kind": "case",
+      "how": [
+        "vector#13",
+        "vector#3",
+        "vector#10",
+        "vector#5",
+        "C167 and C154 share 6 provisions/issues (Section 302 IPC; Section 34 IPC; Section 498A IPC)",
+        "C431 and C154 share 5 provisions/issues (Section 34 IPC; Section 498A IPC; murder)"
+      ],
+      "excerpt": "Koli Chunilal Savji and Another v tate of Gujarat Supreme Court of India 29 September 1999 Cr. Appeal Nos. 1786 and 1703 of 1996 The Judgment was delivered by: G.B.Pattanaik, J. 1. These two appeals arise out of Judgment dated 21/24.6.1996 of the High Court of Gujarat at Ahmadabad in Criminal Appeal Nos. 236 and 105 of 1989 and are being disposed of by this common Judgment. The two appellants were tried for having committed an offence under Section 302/34 IPC on the allegation that on 28.6.84 at 4 A.M., while deceased Dhanuben was sleeping on her bed, the two accused persons namely her husband and mother-in-law poured kerosene and set fire with match box. Along with the deceased, her son Aja"
+    },
+    {
+      "docId": "C154",
+      "chunkId": 3245,
+      "kind": "case",
+      "how": [
+        "keyword#5",
+        "C167 and C154 share 6 provisions/issues (Section 302 IPC; Section 34 IPC; Section 498A IPC)",
+        "C431 and C154 share 5 provisions/issues (Section 34 IPC; Section 498A IPC; murder)"
+      ],
+      "excerpt": "endorsement to that effect. Merely because that endorsement was made not on the Dying Declaration itself but on the application, that would not render the Dying Declaration suspicious in any manner. 16. In view of the aforesaid decisions of this Court, we are unable to accept the submission of Mr. Keshwani that the two dying declarations cannot be relied upon as the doctor has not been examined and the doctor has not made any endorsement on the dying declaration. With regard to the condition of the deceased, the Magistrate who recorded the dying declaration has been examined as a witness. She has categorically stated in her evidence that as soon as she reached the hospital in the Surgical Wa"
+    },
+    {
+      "docId": "C167",
+      "chunkId": 3526,
+      "kind": "case",
+      "how": [
+        "vector#1",
+        "vector#6",
+        "vector#7",
+        "vector#9",
+        "vector#3"
+      ],
+      "excerpt": "Govindappa and others v State of Karnataka Supreme Court of India 11 May 2010 Cr.A. No. 1469 of 2008 The Judgment was delivered by: P. Sathasivam, J. 1. This appeal is directed against the final judgment and order dated 04.10.2007 passed by the High Court of Karnataka at Bangalore in Criminal Appeal No. 2573 of 2006 whereby the High Court partly allowing the appeal acquitted Laxmibai - A-3, the mother of the appellants herein and Bhagirathi-A-5, the grandmother of appellants and affirming the sentence passed by the trial Court convicted A-1, A-2 and A-4, appellants herein, for offences under Section 498-A/34 IPC and Section 302/34 IPC. 2. The facts leading to the present appeal are as follow"
+    },
+    {
+      "docId": "C97",
+      "chunkId": 2076,
+      "kind": "case",
+      "how": [
+        "keyword#65",
+        "vector#8",
+        "keyword#25",
+        "vector#1",
+        "vector#16",
+        "keyword#11",
+        "keyword#36"
+      ],
+      "excerpt": "Mafabhai Nagarbhai Raval v State of Gujarat Supreme Court of India 14 August 1992 Cr.A. No. 317 of 1981 (Cr.A. No. 148 of 1979, D/- 30 January 1981 and 2 February 1981 (Guj).) The Judgment was delivered by: K. JAYACHANDRA REDDY J. 1. This is an appeal under Section 379, Cr.P.C. read with Section 2 of the Supreme Court (Enlargement of Criminal Appellate Jurisdiction) Act, 1970. The sole accused is the appellant before us. He was tried for an offence punishable under Section 302, I.P.C. The gravamen of the charge was that on the night of 9-7-78 at mid night he poured kerosene oil on Bai Gauri the deceased in this case and set fire as a result of which she died on the next day. The case rested "
+    },
+    {
+      "docId": "C284",
+      "chunkId": 5706,
+      "kind": "case",
+      "how": [
+        "vector#3",
+        "vector#12",
+        "vector#6",
+        "keyword#57",
+        "vector#2",
+        "vector#4"
+      ],
+      "excerpt": "State of Maharashtra Etc. v Pravin Mahadeo Gadekar Etc. Supreme Court of India 10 April 2015 Cr.A. Nos. 2071-2072 of 2008 (Non-Reportable) The Judgment was delivered by : Uday U. Lalit, J. 1. These appeals by Special Leave are directed against the judgment and order dated 7.12.2007 passed by the High Court of Judicature at Bombay, Bench at Nagpur in Crl. Appeal Nos. 255 of 2001 and 306 of 2004. 2. Deceased Sadhana, daughter of PW 5 Narmadabai, was married to respondent Pradip four to five years prior to the date of incident. After marriage, Sadhana was residing with Pradip in the matrimonial home where the other inmates were Parwatabai mother-in-law and respondent Pravin, brother-in-law. Aft"
+    },
+    {
+      "docId": "C20",
+      "chunkId": 732,
+      "kind": "case",
+      "how": [
+        "vector#10",
+        "keyword#116",
+        "vector#11",
+        "C20 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "This view is fortified by the final opinion given by the doctors stating that death might have been caused due to the combined effect of asphyxia due to smothering and poisoning democran. (7) The conduct of the first accused in handing over three letters Ex. P6 to P8, alleged to have been written by the deceased herself, to the Investigating Officer on 7-9-85 at the scene house itself is yet another circumstance showing that the accused has by a concerted pre-plan manipulated a defence theory of suicide so as to escape from the culpability of the crime. The defence of the accused that they were at the marriage house from 8.00 p.m. on 6-9-85 till the morning of 7-9-85 is patently false and un"
+    },
+    {
+      "docId": "C20",
+      "chunkId": 734,
+      "kind": "case",
+      "how": [
+        "vector#1",
+        "vector#6",
+        "C20 -[ABOUT]-> Issue \"dowry death\""
+      ],
+      "excerpt": "18. We, in evaluating the circumstantial evidence available on record on different aspects of the case, shall be the foremost watchfully examine whether the accused 1 to 3 had developed bad-blood against the deceased to the extent of silencing her for ever, that too in a very inhuman and horrendous manner. The appellant wants us to infer that the deceased should have been subjected to all kinds of pressures and harassments and compelled to institute the suit against her father and brother claiming exclusive right over the landed property in order to grab the said property, that this conduct of the accused should have been resented by the deceased and that on that score the accused should hav"
+    },
+    {
+      "docId": "S43",
+      "chunkId": 42,
+      "kind": "statute",
+      "how": [
+        "keyword#9",
+        "vector#2"
+      ],
+      "excerpt": "Murder\nExcept in the cases hereinafter excepted, culpable homicide is murder, if the act by which the death is caused is done with the intention of causing death, or- Secondly.-If it is done with the intention of causing such bodily injury as the offender knows to be likely to cause the death of the person to whom the harm is caused, or- Thirdly.-If it is done with the intention of causing bodily injury to any person and the bodily injury intended to be inflicted is sufficient in the ordinary course of nature to cause death, or- Fourthly.-If the person committing the act knows that it is so imminently dangerous that it must, in all probability, cause death or such bodily injury as is likely "
+    },
+    {
+      "docId": "S193",
+      "chunkId": 190,
+      "kind": "statute",
+      "how": [
+        "keyword#17",
+        "vector#4"
+      ],
+      "excerpt": "Penalty for giving or taking dowry\n1 [(1)]If any person, after the commencement of this Act, gives or takes or abets the giving or taking of dowry, he shall be punishable 2 [with imprisonment for a term which shall not be less than 3 [five years, and and with fine which shall not be less than fifteen thousand rupees or the amount of the value of such dowry, whichever is more]; Provided that the Court may, for adequate and special reasons to be recorded in the judgment, impose a sentence of imprisonment for a term of less than 4 [five years].] 5 [(2)Nothing in sub-section (1) shall apply to, or in relation to (a) presents which are given at the time of a marriage to the bride (without any dem"
+    },
+    {
+      "docId": "S48",
+      "chunkId": 47,
+      "kind": "statute",
+      "how": [
+        "keyword#25",
+        "vector#1"
+      ],
+      "excerpt": "Dowry death\n(1) Where the death of a woman is caused by any burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or any relative of her husband for, or in connection with, any demand for dowry, such death shall be called \"dowry death\", and such husband or relative shall be deemed to have caused her death. Explanation.-For the purpose of this sub-section, \"dowry\" shall have the same meaning as in section 2 of the Dowry Prohibition Act, 1961 (28 of 1961). (2) Whoever commits dowry death shall be punished with imprisonment for a term which"
+    },
+    {
+      "docId": "S115",
+      "chunkId": 113,
+      "kind": "statute",
+      "how": [
+        "keyword#12",
+        "vector#22"
+      ],
+      "excerpt": "Recording of confessions and statements\n(1) Any Metropolitan Magistrate or Judicial Magistrate may, whether or not he has jurisdiction in the case, record any confession or statement made to him in the course of an investigation under this Chapter or under any other law for the time being in force, or at any time afterwards before the commencement of the inquiry or trial: 1 [Provided that any confession or statement made under this sub-section may also be recorded by audio-video electronic means in the presence of the advocate of the person accused of an offence: Provided further that no confession shall be recorded by a police officer on whom any power of a Magistrate has been conferred und"
+    },
+    {
+      "docId": "SES-AILA_Q8-3",
+      "chunkId": 8768,
+      "kind": "session",
+      "how": [
+        "keyword#1",
+        "vector#1"
+      ],
+      "excerpt": "Past search session SES-AILA_Q8-3 (associate, Criminal Law)\nMatter: This appeal, by special leave, has been preferred against the judgment and order dated 23 February 2005 of the High Court (Aurangabad Bench), by which the appeal preferred by the appellants was dismissed and their conviction and sentence of 7 years RI imposed thereunder was affirmed.  The deceased P1 was daughter of PW1. P2 resident of village Sanjkheda and she was married to appellant no. 1 P3 son of P4 about two and half years prior to the date of incident which took place on 15 September 1991. The appellant no. 2, P5 is the mother of the appellant no. 1 and both the appellants were residing in the same house in village V1"
+    },
+    {
+      "docId": "SES-AILA_Q8-1",
+      "chunkId": 8766,
+      "kind": "session",
+      "how": [
+        "keyword#3",
+        "vector#2"
+      ],
+      "excerpt": "Past search session SES-AILA_Q8-1 (junior paralegal, Criminal Law)\nMatter: This appeal, by special leave, has been preferred against the judgment and order dated 23 February 2005 of the High Court (Aurangabad Bench), by which the appeal preferred by the appellants was dismissed and their conviction and sentence of 7 years RI imposed thereunder was affirmed.  The deceased P1 was daughter of PW1. P2 resident of village Sanjkheda and she was married to appellant no. 1 P3 son of P4 about two and half years prior to the date of incident which took place on 15 September 1991. The appellant no. 2, P5 is the mother of the appellant no. 1 and both the appellants were residing in the same house in vil"
+    },
+    {
+      "docId": "SES-AILA_Q8-2",
+      "chunkId": 8767,
+      "kind": "session",
+      "how": [
+        "keyword#2",
+        "vector#3"
+      ],
+      "excerpt": "Past search session SES-AILA_Q8-2 (senior paralegal, Criminal Law)\nMatter: This appeal, by special leave, has been preferred against the judgment and order dated 23 February 2005 of the High Court (Aurangabad Bench), by which the appeal preferred by the appellants was dismissed and their conviction and sentence of 7 years RI imposed thereunder was affirmed.  The deceased P1 was daughter of PW1. P2 resident of village Sanjkheda and she was married to appellant no. 1 P3 son of P4 about two and half years prior to the date of incident which took place on 15 September 1991. The appellant no. 2, P5 is the mother of the appellant no. 1 and both the appellants were residing in the same house in vil"
+    },
+    {
+      "docId": "SES-AILA_Q16-3",
+      "chunkId": 8735,
+      "kind": "session",
+      "how": [
+        "keyword#4",
+        "vector#7"
+      ],
+      "excerpt": "Past search session SES-AILA_Q16-3 (associate, Criminal Law)\nMatter: The appellant P1 is convicted by the Additional Sessions Judge by judgment and order dated 5th/9th August, 1991 and was sentenced to death subject to confirmation by the High Court. Appellant appealed against the conviction and sentence which was partly allowed. The order with regard to the death penalty was set aside and appellant was sentenced to suffer imprisonment for life and to pay a fine of Rs.5,000/- in default thereof to undergo R.I. for 18 months. Against the said judgment and order this appeal is filed. The prosecution version as stated by P.W.1 is that he was a resident of Delhi and was dealer and manufacturer o"
+    }
+  ],
+  "pastPhrases": [
+    {
+      "sessionId": "SES-AILA_Q8-1",
+      "phrase": "section 498a and section 304b ipc dowry death",
+      "step": 3,
+      "productive": 5
+    },
+    {
+      "sessionId": "SES-AILA_Q16-3",
+      "phrase": "section 302 324 ipc murder weapon stabbing",
+      "step": 2,
+      "productive": 4
+    },
+    {
+      "sessionId": "SES-AILA_Q8-2",
+      "phrase": "definition of dowry valuable security marriage connection",
+      "step": 4,
+      "productive": 4
+    },
+    {
+      "sessionId": "SES-AILA_Q8-2",
+      "phrase": "section 498a ipc 304b ipc dowry harassment",
+      "step": 2,
+      "productive": 3
+    },
+    {
+      "sessionId": "SES-AILA_Q8-1",
+      "phrase": "common intention section 34 ipc criminal appeal dowry",
+      "step": 4,
+      "productive": 3
+    },
+    {
+      "sessionId": "SES-AILA_Q8-3",
+      "phrase": "definition of dowry dowry prohibition act",
+      "step": 4,
+      "productive": 3
+    },
+    {
+      "sessionId": "SES-AILA_Q8-3",
+      "phrase": "appeal against acquittal and conviction 7 years rigorous imprisonment",
+      "step": 5,
+      "productive": 3
+    },
+    {
+      "sessionId": "SES-AILA_Q16-3",
+      "phrase": "culpable homicide not amounting to murder attempt to murder punishment",
+      "step": 3,
+      "productive": 2
+    },
+    {
+      "sessionId": "SES-AILA_Q8-3",
+      "phrase": "abetment of suicide 306 ipc and common intention 34 ipc",
+      "step": 3,
+      "productive": 2
+    },
+    {
+      "sessionId": "SES-AILA_Q16-3",
+      "phrase": "murder conviction death sentence appeal dagger property dispute",
+      "step": 1,
+      "productive": 1
+    },
+    {
+      "sessionId": "SES-AILA_Q8-3",
+      "phrase": "dowry death definition and ingredients 304b ipc",
+      "step": 1,
+      "productive": 1
+    },
+    {
+      "sessionId": "SES-AILA_Q8-3",
+      "phrase": "cruelty by husband or relative 498a ipc definition",
+      "step": 2,
+      "productive": 1
+    },
+    {
+      "sessionId": "SES-AILA_Q8-2",
+      "phrase": "common intention criminal act section 34 ipc",
+      "step": 3,
+      "productive": 1
+    },
+    {
+      "sessionId": "SES-AILA_Q8-1",
+      "phrase": "appeal against conviction wife death poison demand for money",
+      "step": 1,
+      "productive": 0
+    },
+    {
+      "sessionId": "SES-AILA_Q8-2",
+      "phrase": "dowry death suicide harassment conviction 7 years",
+      "step": 1,
+      "productive": 0
+    },
+    {
+      "sessionId": "SES-AILA_Q8-1",
+      "phrase": "dowry death cruelty conviction 7 years rigorous imprisonment",
+      "step": 2,
+      "productive": 0
+    }
+  ],
+  "sessionIds": [
+    "SES-AILA_Q8-3",
+    "SES-AILA_Q8-1",
+    "SES-AILA_Q8-2",
+    "SES-AILA_Q16-3"
+  ],
+  "rankedCases": [
+    "C107",
+    "C363",
+    "C233",
+    "C148",
+    "C56",
+    "C431",
+    "C80",
+    "C154",
+    "C167",
+    "C97",
+    "C284",
+    "C20",
+    "C356",
+    "C270",
+    "C379"
+  ],
+  "grades": [
+    {
+      "id": "C107",
+      "relevance": 3
+    },
+    {
+      "id": "C154",
+      "relevance": 1
+    },
+    {
+      "id": "C54",
+      "relevance": 0
+    },
+    {
+      "id": "C148",
+      "relevance": 2
+    },
+    {
+      "id": "C62",
+      "relevance": 0
+    },
+    {
+      "id": "C363",
+      "relevance": 3
+    },
+    {
+      "id": "C167",
+      "relevance": 1
+    },
+    {
+      "id": "C56",
+      "relevance": 2
+    },
+    {
+      "id": "C97",
+      "relevance": 1
+    },
+    {
+      "id": "C431",
+      "relevance": 2
+    },
+    {
+      "id": "C233",
+      "relevance": 3
+    },
+    {
+      "id": "C80",
+      "relevance": 2
+    }
+  ],
+  "graphLeads": [
+    {
+      "docId": "C32",
+      "reason": "Session SES-AILA_Q8-1, SES-AILA_Q8-2, SES-AILA_Q8-3 -[FOUND_RELEVANT]-> C32",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "SES-AILA_Q8-1",
+          "to": "C32",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-2",
+          "to": "C32",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-3",
+          "to": "C32",
+          "rel": "FOUND_RELEVANT"
+        }
+      ]
+    },
+    {
+      "docId": "C60",
+      "reason": "Session SES-AILA_Q8-1, SES-AILA_Q8-2, SES-AILA_Q8-3 -[FOUND_RELEVANT]-> C60",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "SES-AILA_Q8-1",
+          "to": "C60",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-2",
+          "to": "C60",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-3",
+          "to": "C60",
+          "rel": "FOUND_RELEVANT"
+        }
+      ]
+    },
+    {
+      "docId": "C125",
+      "reason": "Session SES-AILA_Q8-1, SES-AILA_Q8-2, SES-AILA_Q8-3 -[FOUND_RELEVANT]-> C125",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "SES-AILA_Q8-1",
+          "to": "C125",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-2",
+          "to": "C125",
+          "rel": "FOUND_RELEVANT"
+        },
+        {
+          "from": "SES-AILA_Q8-3",
+          "to": "C125",
+          "rel": "FOUND_RELEVANT"
+        }
+      ]
+    },
+    {
+      "docId": "C50",
+      "reason": "Session SES-AILA_Q16-3 -[FOUND_RELEVANT]-> C50",
+      "weight": 2,
+      "edges": [
+        {
+          "from": "SES-AILA_Q16-3",
+          "to": "C50",
+          "rel": "FOUND_RELEVANT"
+        }
+      ]
+    },
+    {
+      "docId": "C166",
+      "reason": "Session SES-AILA_Q16-3 -[FOUND_RELEVANT]-> C166",
+      "weight": 2,
+      "edges": [
+        {
+          "from": "SES-AILA_Q16-3",
+          "to": "C166",
+          "rel": "FOUND_RELEVANT"
+        }
+      ]
+    },
+    {
+      "docId": "C178",
+      "reason": "C167 and C178 share 6 provisions/issues (Section 302 IPC; Section 149 IPC; Section 34 IPC)",
+      "weight": 6,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C178",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C178",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C178",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        }
+      ]
+    },
+    {
+      "docId": "C154",
+      "reason": "C167 and C154 share 6 provisions/issues (Section 302 IPC; Section 34 IPC; Section 498A IPC)",
+      "weight": 6,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C154",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C154",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 498A IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C154",
+          "to": "Section 498A IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        }
+      ]
+    },
+    {
+      "docId": "C80",
+      "reason": "C167 and C80 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C80",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C80",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C80",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C336",
+      "reason": "C167 and C336 share 5 provisions/issues (Section 302 IPC; Section 149 IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C336",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C336",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C336",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C154",
+      "reason": "C431 and C154 share 5 provisions/issues (Section 34 IPC; Section 498A IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C431",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C154",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C431",
+          "to": "Section 498A IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C154",
+          "to": "Section 498A IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C431",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C154",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C205",
+      "reason": "C167 and C205 share 5 provisions/issues (Section 302 IPC; Section 149 IPC; Section 34 IPC)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C205",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C205",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C205",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        }
+      ]
+    },
+    {
+      "docId": "C123",
+      "reason": "C167 and C123 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C123",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C123",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C123",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C270",
+      "reason": "C167 and C270 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C270",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C270",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C270",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C124",
+      "reason": "C167 and C124 share 5 provisions/issues (Section 302 IPC; Section 149 IPC; Section 34 IPC)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C124",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C124",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C124",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        }
+      ]
+    },
+    {
+      "docId": "C42",
+      "reason": "C167 and C42 share 5 provisions/issues (Section 302 IPC; murder; common intention)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C42",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C42",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C167",
+          "to": "common intention",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C42",
+          "to": "common intention",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C444",
+      "reason": "C167 and C444 share 5 provisions/issues (Section 302 IPC; Section 34 IPC; murder)",
+      "weight": 5,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C444",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C444",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C444",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C232",
+      "reason": "C54 and C232 share 4 provisions/issues (Section 302 IPC; Section 307 IPC; Section 300 IPC)",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "C54",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C232",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C54",
+          "to": "Section 307 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C232",
+          "to": "Section 307 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C54",
+          "to": "Section 300 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C232",
+          "to": "Section 300 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        }
+      ]
+    },
+    {
+      "docId": "C63",
+      "reason": "C167 and C63 share 4 provisions/issues (Section 302 IPC; Section 149 IPC; murder)",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C63",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C63",
+          "to": "Section 149 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C63",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C203",
+      "reason": "C167 and C203 share 4 provisions/issues (Section 302 IPC; Section 34 IPC; murder)",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C203",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C203",
+          "to": "Section 34 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C203",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C212",
+      "reason": "C167 and C212 share 4 provisions/issues (Section 302 IPC; murder; appreciation of evidence)",
+      "weight": 4,
+      "edges": [
+        {
+          "from": "C167",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C212",
+          "to": "Section 302 IPC",
+          "rel": "SHARES",
+          "toType": "Provision"
+        },
+        {
+          "from": "C167",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C212",
+          "to": "murder",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C167",
+          "to": "appreciation of evidence",
+          "rel": "SHARES",
+          "toType": "Issue"
+        },
+        {
+          "from": "C212",
+          "to": "appreciation of evidence",
+          "rel": "SHARES",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C163",
+      "reason": "C163 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C163",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C233",
+      "reason": "C233 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C233",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C62",
+      "reason": "C62 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C62",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C107",
+      "reason": "C107 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C107",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C438",
+      "reason": "C438 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C438",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C20",
+      "reason": "C20 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C20",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C148",
+      "reason": "C148 -[ABOUT]-> Issue \"dowry death\"",
+      "weight": 14.660412788391113,
+      "edges": [
+        {
+          "from": "C148",
+          "to": "dowry death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C25",
+      "reason": "C25 -[ABOUT]-> Issue \"death sentence\"",
+      "weight": 9.308292388916016,
+      "edges": [
+        {
+          "from": "C25",
+          "to": "death sentence",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C77",
+      "reason": "C77 -[ABOUT]-> Issue \"homicidal death\"",
+      "weight": 9.308292388916016,
+      "edges": [
+        {
+          "from": "C77",
+          "to": "homicidal death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C166",
+      "reason": "C166 -[ABOUT]-> Issue \"cause of death\"",
+      "weight": 8.697132110595703,
+      "edges": [
+        {
+          "from": "C166",
+          "to": "cause of death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C31",
+      "reason": "C31 -[ABOUT]-> Issue \"intention to cause death\"",
+      "weight": 8.479164123535156,
+      "edges": [
+        {
+          "from": "C31",
+          "to": "intention to cause death",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C54",
+      "reason": "C54 -[ABOUT]-> Issue \"causing death by negligence\"",
+      "weight": 7.169133186340332,
+      "edges": [
+        {
+          "from": "C54",
+          "to": "causing death by negligence",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C170",
+      "reason": "C170 -[ABOUT]-> Issue \"appellate review of death sentence\"",
+      "weight": 6.9044189453125,
+      "edges": [
+        {
+          "from": "C170",
+          "to": "appellate review of death sentence",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C56",
+      "reason": "C56 -[ABOUT]-> Issue \"dying declaration\"",
+      "weight": 6.754577159881592,
+      "edges": [
+        {
+          "from": "C56",
+          "to": "dying declaration",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    },
+    {
+      "docId": "C42",
+      "reason": "C42 -[ABOUT]-> Issue \"dying declaration\"",
+      "weight": 6.754577159881592,
+      "edges": [
+        {
+          "from": "C42",
+          "to": "dying declaration",
+          "rel": "ABOUT",
+          "toType": "Issue"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "analyse",
+      "ms": 1045
+    },
+    {
+      "name": "retrieve",
+      "ms": 1664
+    },
+    {
+      "name": "graph_expand",
+      "ms": 605
+    },
+    {
+      "name": "grade",
+      "ms": 1505
+    },
+    {
+      "name": "corrective_retrieve",
+      "ms": 516
+    },
+    {
+      "name": "regrade",
+      "ms": 1157
+    },
+    {
+      "name": "generate",
+      "ms": 38565
+    },
+    {
+      "name": "verify",
+      "ms": 0
+    }
+  ],
+  "latencyMs": 45487,
+  "tokens": {
+    "input": 15955,
+    "output": 2567
+  }
+}

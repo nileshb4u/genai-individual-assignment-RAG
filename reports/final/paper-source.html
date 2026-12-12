@@ -201,7 +201,7 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 <p><b>Data realism.</b> The session logs are synthetic: they are simulated from real labels and may be cleaner than real behaviour. <b>Coverage.</b> The KB is Supreme Court only, English only, and holds 486 of 2,914 judgments, with no citator to detect overruled precedents. <b>Evaluation.</b> With 20–34 queries the confidence intervals are wide, and the same-family LLM judge may inflate scores (Zheng et al., 2023). <b>Latency.</b> Three to five sequential model calls take about 60 s on the free tier; a paid tier with parallel calls would take roughly 10–20 s. <b>Total cost of ownership.</b> The prototype costs nothing to run on free tiers (Gemini API, Supabase, Neo4j Aura, Vercel and GitHub Actions). In production the costs are about 15,000 input and 2,200 output tokens per answer (about US$0.01), paid database and hosting tiers (tens of US dollars a month each), a full-corpus embedding run, and human review, which is the largest real cost. <b>Privacy.</b> Free-tier API traffic may be used by the provider, which is acceptable for public judgments but not for client filings; production requires an enterprise endpoint with no data retention.</p>
 
 <h1>Conclusion</h1>
-<p>This study compared five ways of building a legal-research assistant and selected agentic, graph-augmented RAG over a session-log KB built from the AILA dataset. The resulting system was implemented end to end (Appendices A–C) and evaluated against expert labels. The hypothesis is <b>supported for the "getting started" task the sample query describes</b>: dense retrieval substantially outperforms keyword search, generated search phrases are rated highly useful, and no fabricated citation reached the user. It is <b>not supported for complete, authoritative research</b>: recall stays near 50%, about a third of explanatory claims were unsupported, and the agentic add-ons have not yet beaten plain dense retrieval. GenAI can therefore <i>partly</i> perform this task (about 50–60%), as a fast, traceable first pass that a trained assistant verifies. Three steps would most improve the system: embedding every chunk, adding a fine-tuned legal reranker, and growing the graph with real, consented search logs.</p>
+<p>This study compared five ways of building a legal-research assistant and selected agentic, graph-augmented RAG over a session-log KB built from the AILA dataset. The resulting system was implemented end to end and demonstrated live (Appendix A) and evaluated against expert labels. The hypothesis is <b>supported for the "getting started" task the sample query describes</b>: dense retrieval substantially outperforms keyword search, generated search phrases are rated highly useful, and no fabricated citation reached the user. It is <b>not supported for complete, authoritative research</b>: recall stays near 50%, about a third of explanatory claims were unsupported, and the agentic add-ons have not yet beaten plain dense retrieval. GenAI can therefore <i>partly</i> perform this task (about 50–60%), as a fast, traceable first pass that a trained assistant verifies. Three steps would most improve the system: embedding every chunk, adding a fine-tuned legal reranker, and growing the graph with real, consented search logs.</p>
 
 <h1 class="refs-h">References</h1>
 <div class="refs">
@@ -221,87 +221,19 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 <p>Yan, S.-Q., Gu, J.-C., Zhu, Y., &amp; Ling, Z.-H. (2024). <i>Corrective retrieval augmented generation</i> (arXiv:2401.15884). arXiv.</p>
 <p>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. <i>Advances in Neural Information Processing Systems, 36</i>.</p>
 </div>
-<!-- ===================== SCREENSHOTS (pages 8-10) ===================== -->
+<div class="page-break"></div><h1>Appendix A</h1><p class="apph">Demonstration: One Question, From Input to Traced Evidence</p>
+<p class="tnote">All figures come from one live run of the deployed application (genai-individual-assignment-rag.vercel.app) on December 12, 2026, trace id <code>1dcdf26c-a4a9-4157-b53a-f9767372c7cd</code>: 45.5 s end to end, 15,955 input and 2,567 output tokens.</p>
+<p class="tnum">Figure A1</p><p class="ttitle">The Legal Assistant Types the Sample Query With the Filing</p><img src="shots/A1-question.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Both agent components (knowledge graph and corrective relevance check) are switched on.</p>
+<p class="tnum">Figure A2</p><p class="ttitle">The Assistant Processes the Request Step by Step</p><img src="shots/A2-processing.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Live progress while the request runs: analyse the filing, search the knowledge base, walk the graph, check relevance, write the answer, verify citations.</p>
+<p class="tnum">Figure A3</p><p class="ttitle">Outcome: Answer Quality Indicators and Orientation</p><img src="shots/A3-summary.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Confidence, share of verified citations, latency, and the mix of evidence sources; the orientation cites statute S48 and cases C363, C56 and C97, and lists the extracted legal issues and provisions.</p>
 <div class="page-break"></div>
-<h1>Appendix A</h1><p class="apph">The Deployed Application</p>
-<figure><img src="shots/app-home.png"><figcaption>A1. Start page: the filing from the sample query, toggles for the knowledge graph and the corrective relevance check (used for live ablation), and the four agent steps.</figcaption></figure>
-<!--ANSWER_SHOTS-->
-
+<p class="tnum">Figure A4</p><p class="ttitle">Outcome: Search Phrases, Statutes and Lessons From Past Sessions</p><img src="shots/A4-researchpack.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Each phrase carries the past session (e.g., SES-AILA_Q8-1) or case that justifies it, which answers the sample query directly. Lessons quote what worked and what failed in earlier sessions.</p>
+<p class="tnum">Figure A5</p><p class="ttitle">Outcome: Similar Past Cases With Relevance Grades and Evidence Chunks</p><img src="shots/A5-cases.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Each case shows its corrective-check grade (0–3) and the chunk identifiers (e.g., #6793) that support the stated reason.</p>
 <div class="page-break"></div>
-<h1>Appendix B</h1><p class="apph">Knowledge-Base Construction and Evaluation Logs</p>
-<div class="term"><span class="h">build-kb · step=ingest</span>   (run 48840090349, 11 Dec 2026)
-AILA: 2914 cases (using 486), 197 statutes, 50 queries, 416 relevance labels
-Queries: 16 train / 34 test
-Chunking + embedding 683 documents (223 already done)
-embedded 300/460 docs
-embedded 400/460 docs
-<span class="ok">embedded 460/460 docs                                         ✓ success</span>
-
-<span class="h">build-kb · step=sessions</span> (run 48841838190)
-SES-AILA_Q6-1: 3 steps, 4 relevant cases
-SES-AILA_Q8-3: 5 steps, 3 relevant cases
-<span class="w">[gemini] generate gemini-3.5-flash-lite failed (503), retry 1/7 in 2s</span>
-SES-AILA_Q9-3: 4 steps, 2 relevant cases
-<span class="ok">Sessions complete.  (48 sessions)                             ✓ success</span>
-
-<span class="h">build-kb · step=graph</span>    (run 48843720288)
-Tagging 300 cases with legal issues ... tagged 300/300
-┌───────────┬─────┐
-│ label     │ n   │   Issue 782 · Case 486 · Provision 257 · Statute 197
-└───────────┴─────┘   Phrase 179 · Query 50 · Session 48
-<span class="ok">                                                              ✓ success</span></div>
-<p class="small">B1. KB construction runs in the cloud (no local machine). Each step is resumable, and Gemini 503 and 429 errors are retried with backoff.</p>
-<div class="term"><span class="h">build-kb · step=eval</span>     (run 48927553268, 12 Dec 2026) · Evaluating 34 held-out queries on 6 systems
-AILA_Q26 | 1. Keyword (BM25-style)          R@10 0.250 MRR 1.000
-AILA_Q26 | 2. Vector (Gemini embeddings)    R@10 0.750 MRR 1.000
-AILA_Q26 | 4. + Query decomposition         R@10 0.625 MRR 0.500
-AILA_Q26 | 5. + Knowledge graph             R@10 0.750 MRR 1.000
-AILA_Q30 | 1. Keyword (BM25-style)          R@10 0.000 MRR 0.059
-AILA_Q30 | 2. Vector (Gemini embeddings)    R@10 0.500 MRR 1.000
-AILA_Q30 | 4. + Query decomposition         R@10 0.700 MRR 1.000
-AILA_Q30 | 5. + Knowledge graph             R@10 0.800 MRR 1.000
-<span class="w">AILA_Q38 | ... Error: Gemini daily quota used up (embed) -> resumable eval added: progress saved, continues next day</span>
-
-| System                         | n  | R@5   | R@10  | R@20  | P@10  | MRR   | MAP   | nDCG@10 |
-| 1. Keyword (BM25-style)        | 24 | 0.145 | 0.215 | 0.258 | 0.079 | 0.272 | 0.108 | 0.168 |
-| 2. Vector (Gemini embeddings)  | 27 | 0.324 | 0.381 | 0.490 | 0.163 | 0.520 | 0.262 | 0.349 |
-| 3. Hybrid (RRF)                | 28 | 0.165 | 0.281 | 0.433 | 0.118 | 0.280 | 0.131 | 0.199 |
-| 4. + Query decomposition       | 21 | 0.282 | 0.410 | 0.542 | 0.181 | 0.372 | 0.255 | 0.330 |
-| 5. + Knowledge graph           | 21 | 0.191 | 0.372 | 0.551 | 0.162 | 0.372 | 0.212 | 0.273 |
-| 6. + Corrective grading (full) | 10 | 0.200 | 0.308 | 0.400 | 0.070 | 0.263 | 0.196 | 0.232 |
-Faithfulness 0.626 · Phrase usefulness 4.50 · Grounded citations 1.000 · Latency 59.4 s / 74.3 s</div>
-<p class="small">B2. Evaluation output against AILA gold labels (unpaired n per system; Section 5 reports the paired comparison).</p>
-<!--EXTRA_B-->
-
+<p class="tnum">Figure A6</p><p class="ttitle">How the Cases Were Ranked: Grades After Graph Fusion, and Productive Past Phrases</p><img src="shots/A6-scores.png" style="width:76%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Left: final ranking after rank fusion with graph leads and LLM grading. Right: phrases from similar past sessions and how many relevant cases each surfaced.</p>
+<p class="tnum">Figure A7</p><p class="ttitle">Audit Trail: Where the Time Went and Where the Trace Is Stored</p><img src="shots/A8-trace.png" style="width:78%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> The relevance check fired: grade → corrective re-query → regrade. Writing the answer dominates latency. The trace is stored in Supabase and Neo4j.</p>
+<p class="tnum">Figure A8</p><p class="ttitle">Sources Given to the Model, With How Each Was Found</p><img src="shots/A9-sources.png" style="width:86%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Each chunk lists its retrieval route (keyword rank, vector rank, or a graph walk such as C233 -[ABOUT]→ Issue "dowry death") above the judgment text.</p>
 <div class="page-break"></div>
-<h1>Appendix C</h1><p class="apph">Code for Grounding, Verification and Traceability</p>
-<div class="term"><span class="h">// lib/agent.ts: corrective RAG step (CRAG)</span>
-const r = await generateJSON(gradePrompt(analysis.matter_summary, analysis.legal_issues, listing), GradeSchema, { model: "fast" });
-let g = await timed(steps, "grade", grade, (x) => x);
-if (!g.sufficient &amp;&amp; g.rewritten_query) {                     <span class="w">// fewer than 3 sources graded >= 2</span>
-  const [emb] = await embed([g.rewritten_query], "RETRIEVAL_QUERY");
-  const extra = await multiSearch([{ text: g.rewritten_query, emb }], "case", mode, 40);
-  caseRanking = rrf([caseRanking, extra.ranked]);         <span class="w">// fuse, then re-grade once</span>
-  g = await timed(steps, "regrade", grade, (x) => x);
-}
-<span class="h">// knowledge-graph expansion: what did past searchers find?</span>
-const [fromSessions, phrases, fromNeighbours, fromIssues] = await Promise.all([
-  leadsFromSessions(sessionIds), phrasesFromSessions(sessionIds),
-  leadsFromNeighbours(caseRanking.slice(0, 5)), leadsFromIssues(analysis.legal_issues) ]);
-caseRanking = rrf([caseRanking, graphRank, sessionRank]);
-
-<span class="h">-- supabase: hybrid_search() = Postgres full-text + pgvector, fused by Reciprocal Rank Fusion</span>
-coalesce(1.0 / (rrf_k + full_text.rank_ix), 0) * full_text_weight +
-coalesce(1.0 / (rrf_k + semantic.rank_ix), 0) * semantic_weight   as score
-
-<span class="h">// Neo4j provenance written for every answer</span>
-(:Answer)-[:SUPPORTED_BY]->(:Chunk)   (:Answer)-[:RECOMMENDS]->(:Case|:Statute)
-(:Answer)-[:SUGGESTS]->(:Phrase)      (:Answer)-[:USED_SESSION]->(:Session)-[:FOUND_RELEVANT]->(:Case)
-
-<span class="h">// trace query a reviewer runs in Neo4j Browser</span>
-MATCH p = (a:Answer {id: $id})-[:SUPPORTED_BY|RECOMMENDS|SUGGESTS|USED_SESSION]->()
-OPTIONAL MATCH q = (a)-[:USED_SESSION]->(:Session)-[:FOUND_RELEVANT|TRIED]->()
-RETURN p, q</div>
-<p class="small">C1. Key code paths. The full source, the prompts (<code>lib/prompts.ts</code>) and the workflows are in the GitHub repository.</p>
-<!--EXTRA_C-->
+<p class="tnum">Figure A9</p><p class="ttitle">Evidence Graph in the Application</p><img src="shots/A7-graph.png" style="width:74%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> The matter (centre) linked to legal issues, provisions, past sessions and the cases and statutes reached by search or by walking the Neo4j knowledge graph; dashed rings mark items recommended in the answer.</p>
+<p class="tnum">Figure A10</p><p class="ttitle">Tracing the Answer Back to the Documents</p><img src="shots/A10-provenance.png" style="width:100%;border:1px solid #ccc;display:block;margin:0 auto"><p class="tnote"><i>Note.</i> Provenance subgraph for this answer, drawn from the trace the application returns; it uses the same edge types the application writes to Neo4j. Answer → RECOMMENDS → case or statute → HAS_CHUNK → the exact judgment passage (with its retrieval route); Answer → SUGGESTS → phrase ← TRIED ← past session.</p>
 </body></html>
