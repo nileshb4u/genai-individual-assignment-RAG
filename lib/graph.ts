@@ -21,11 +21,20 @@ export async function cypher<T = Record<string, unknown>>(query: string, params:
   return res.records.map((r) => r.toObject() as T);
 }
 
+/** One hop of a graph path, kept structured so the UI can draw it. */
+export interface GraphEdge {
+  from: string;
+  to: string;
+  rel: string;
+  toType?: "Issue" | "Provision" | "Phrase" | "Case" | "Statute" | "Session";
+}
+
 /** A document found by walking the graph, with the path that justifies it. */
 export interface GraphLead {
   docId: string;
   reason: string; // human-readable path, shown in the UI and stored in the trace
   weight: number;
+  edges?: GraphEdge[];
 }
 
 export interface PastPhrase {
@@ -48,6 +57,7 @@ export async function leadsFromSessions(sessionIds: string[]): Promise<GraphLead
     docId: r.id,
     reason: `Session ${r.sessions.join(", ")} -[FOUND_RELEVANT]-> ${r.id}`,
     weight: 1 + r.n,
+    edges: r.sessions.map((s) => ({ from: s, to: r.id, rel: "FOUND_RELEVANT" })),
   }));
 }
 
@@ -66,12 +76,12 @@ export async function phrasesFromSessions(sessionIds: string[]): Promise<PastPhr
 /** Cases that share at least two provisions or legal issues with the seed cases. */
 export async function leadsFromNeighbours(seedCaseIds: string[], limit = 15): Promise<GraphLead[]> {
   if (!seedCaseIds.length) return [];
-  const rows = await cypher<{ id: string; seed: string; shared: number; via: string[] }>(
+  const rows = await cypher<{ id: string; seed: string; shared: number; via: string[]; viaTypes: string[] }>(
     `MATCH (s:Case)-[:MENTIONS|ABOUT]->(x)<-[:MENTIONS|ABOUT]-(c:Case)
      WHERE s.id IN $seeds AND NOT c.id IN $seeds
-     WITH c, s, count(DISTINCT x) AS shared, collect(DISTINCT coalesce(x.name, x.text))[..3] AS via
+     WITH c, s, count(DISTINCT x) AS shared, collect(DISTINCT [coalesce(x.name, x.text), labels(x)[0]])[..3] AS pairs
      WHERE shared >= 2
-     RETURN c.id AS id, s.id AS seed, shared, via
+     RETURN c.id AS id, s.id AS seed, shared, [p IN pairs | p[0]] AS via, [p IN pairs | p[1]] AS viaTypes
      ORDER BY shared DESC LIMIT $limit`,
     { seeds: seedCaseIds, limit: neo4j.int(limit) },
   );
@@ -79,6 +89,13 @@ export async function leadsFromNeighbours(seedCaseIds: string[], limit = 15): Pr
     docId: r.id,
     reason: `${r.seed} and ${r.id} share ${r.shared} provisions/issues (${r.via.join("; ")})`,
     weight: r.shared,
+    edges: r.via.flatMap((v, i) => {
+      const toType = r.viaTypes[i] === "Provision" ? "Provision" : "Issue";
+      return [
+        { from: r.seed, to: v, rel: "SHARES", toType },
+        { from: r.id, to: v, rel: "SHARES", toType },
+      ] as GraphEdge[];
+    }),
   }));
 }
 
@@ -95,7 +112,12 @@ export async function leadsFromIssues(issues: string[], limit = 15): Promise<Gra
      ORDER BY score DESC LIMIT $limit`,
     { q, limit: neo4j.int(limit) },
   );
-  return rows.map((r) => ({ docId: r.id, reason: `${r.id} -[ABOUT]-> Issue "${r.issue}"`, weight: r.score }));
+  return rows.map((r) => ({
+    docId: r.id,
+    reason: `${r.id} -[ABOUT]-> Issue "${r.issue}"`,
+    weight: r.score,
+    edges: [{ from: r.id, to: r.issue, rel: "ABOUT", toType: "Issue" }],
+  }));
 }
 
 export interface Provenance {

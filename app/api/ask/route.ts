@@ -37,7 +37,11 @@ export async function POST(req: Request) {
         excerpt: c.hit.content.slice(0, 700),
       })),
       pastPhrases: result.pastPhrases,
-      steps: result.steps.map((s) => ({ name: s.name, ms: s.ms })),
+      sessionIds: result.sessionIds,
+      rankedCases: result.rankedCases.slice(0, 15),
+      grades: lastGrades(result.steps),
+      graphLeads: result.graphLeads.slice(0, 40).map((l) => ({ docId: l.docId, reason: l.reason, weight: l.weight, edges: l.edges ?? [] })),
+      steps: result.steps.map((s) => ({ name: s.name, ms: s.ms, error: errorOf(s.detail) })),
       latencyMs: result.latencyMs,
       tokens: {
         input: result.usage.reduce((s, u) => s + u.inputTokens, 0),
@@ -48,4 +52,15 @@ export async function POST(req: Request) {
     console.error(err);
     return NextResponse.json({ error: "The assistant failed to answer. Check the server logs." }, { status: 500 });
   }
+}
+
+/** Relevance grades (0-3) from the last corrective check, for the case score chart. */
+function lastGrades(steps: { name: string; detail: unknown }[]): { id: string; relevance: number }[] {
+  const g = [...steps].reverse().find((s) => s.name === "grade" || s.name === "regrade");
+  const d = g?.detail as { grades?: { id: string; relevance: number }[] } | undefined;
+  return d?.grades ?? [];
+}
+
+function errorOf(detail: unknown): string | undefined {
+  return detail && typeof detail === "object" && "error" in detail ? String((detail as { error: unknown }).error) : undefined;
 }

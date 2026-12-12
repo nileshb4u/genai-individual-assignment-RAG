@@ -50,6 +50,7 @@ export interface AgentResult {
   context: ContextItem[];
   pastPhrases: PastPhrase[];
   sessionIds: string[];
+  graphLeads: GraphLead[]; // structured graph paths, drawn by the UI
   answer: Answer | null;
   verification: { removed: string[]; groundedCaseRatio: number } | null;
   steps: TraceStep[];
@@ -107,6 +108,7 @@ export async function runAgent(question: string, opts: AgentOptions = {}): Promi
   const allHits: Hit[] = [...cases.hits, ...statutes.hits, ...sessions.hits];
   const graphReasons = new Map<string, string[]>();
   let pastPhrases: PastPhrase[] = [];
+  let graphLeads: GraphLead[] = [];
 
   // 3. Walk the knowledge graph: what did past searchers find, and what is connected to our top cases?
   if (useGraph) {
@@ -125,6 +127,7 @@ export async function runAgent(question: string, opts: AgentOptions = {}): Promi
       );
       pastPhrases = phrases;
       const leads: GraphLead[] = [...fromSessions, ...fromNeighbours, ...fromIssues].filter((l) => l.docId.startsWith("C"));
+      graphLeads = leads;
       for (const l of leads) graphReasons.set(l.docId, [...(graphReasons.get(l.docId) ?? []), l.reason]);
       const graphRank = [...leads].sort((a, b) => b.weight - a.weight).map((l) => l.docId);
       const sessionRank = fromSessions.filter((l) => l.docId.startsWith("C")).map((l) => l.docId);
@@ -182,7 +185,7 @@ export async function runAgent(question: string, opts: AgentOptions = {}): Promi
   }
 
   const context = await buildContext(caseRanking);
-  const base = { question, analysis, rankedCases: caseRanking, rankedStatutes: statutes.ranked, context, pastPhrases, sessionIds };
+  const base = { question, analysis, rankedCases: caseRanking, rankedStatutes: statutes.ranked, context, pastPhrases, sessionIds, graphLeads };
 
   if (!generate) {
     return { ...base, answer: null, verification: null, steps, usage, latencyMs: Date.now() - t0 };
