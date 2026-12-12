@@ -15,13 +15,14 @@
  *   npm run eval
  *   npm run eval -- --limit 5 --no-generation
  *   npm run eval -- --fresh          # ignore saved results and start over
+ *   npm run eval -- --rerun 3,4,5,6  # re-score those systems, keep saved analyses and answers
  */
 import fs from "node:fs";
 import { flag } from "./env";
 import { runAgent, type AgentOptions } from "../lib/agent";
 import { config } from "../lib/config";
 import { db, must } from "../lib/db";
-import { embedQuery, generateJSON, isDailyQuotaError } from "../lib/gemini";
+import { disableChatFallback, embedQuery, generateJSON, isDailyQuotaError } from "../lib/gemini";
 import { closeGraph } from "../lib/graph";
 import { meanScores, scoreRanking, type RetrievalScores } from "../lib/metrics";
 import { FaithfulnessSchema, faithfulnessPrompt, type Analysis } from "../lib/prompts";
@@ -141,6 +142,7 @@ Note: the judge is the same model family as the generator, so judge scores may b
 }
 
 async function main() {
+  disableChatFallback();
   const limit = Number(flag("limit", "0"));
   const withGeneration = flag("no-generation") !== "true";
   let queries = must(await db().from("aila_queries").select("id, text").eq("split", "test").order("id"), "test queries") as { id: string; text: string }[];
@@ -150,6 +152,11 @@ async function main() {
   const systems = SYSTEMS.filter((s) => (s.kind === "agent" && s.opts.useGraph ? config.neo4j.enabled() : true));
 
   const saved = flag("fresh") === "true" ? empty() : await load();
+  // --rerun "3,4,5,6": drop saved rankings of those systems (e.g. after a retrieval change), keep analyses.
+  const rerun = (flag("rerun", "") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  if (rerun.length)
+    for (const r of Object.values(saved.results))
+      for (const name of Object.keys(r)) if (rerun.some((n) => name.startsWith(`${n}.`))) delete r[name];
   const done = (q: string) =>
     systems.every((s) => saved.results[q]?.[s.name]) && (!withGeneration || Boolean(saved.answers[q]));
   console.log(`Evaluating ${queries.length} held-out queries on ${systems.length} systems (${queries.filter((q) => done(q.id)).length} already done)`);

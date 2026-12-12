@@ -22,3 +22,21 @@ describe("eval report", () => {
     expect(md).toMatch(/\| B \| 1 \| /);
   });
 });
+
+import { nextQuotaReset } from "../lib/gemini";
+import { rankWith } from "../scripts/tune";
+
+describe("quota reset and hybrid tuning", () => {
+  it("next reset is the coming 08:00 UTC", () => {
+    expect(new Date(nextQuotaReset(new Date("2026-12-12T07:59:00Z"))).toISOString()).toBe("2026-12-12T08:00:00.000Z");
+    expect(new Date(nextQuotaReset(new Date("2026-12-12T08:00:00Z"))).toISOString()).toBe("2026-12-13T08:00:00.000Z");
+  });
+  it("a lower keyword weight lets the vector match win", () => {
+    const rows = [
+      { doc_id: "C1", kw_rank: 1, vec_rank: null },
+      { doc_id: "C2", kw_rank: null, vec_rank: 1 },
+    ];
+    expect(rankWith(rows, 1, 60)).toEqual(["C1", "C2"]);
+    expect(rankWith(rows, 0.3, 60)).toEqual(["C2", "C1"]);
+  });
+});

@@ -26,6 +26,9 @@ on:
       eval_limit:
         description: "eval: number of test queries (0 = all)"
         default: "0"
+      eval_args:
+        description: "eval: extra flags, e.g. --rerun 3,4,5,6 --no-generation"
+        default: ""
 concurrency: build-kb
 jobs:
   run:
@@ -75,7 +78,9 @@ jobs:
 
       - name: Evaluate
         if: inputs.step == 'eval'
-        run: npm run eval -- --limit "${{ inputs.eval_limit }}"
+        env:
+          EVAL_ARGS: ${{ inputs.eval_args }}
+        run: npm run eval -- --limit "${{ inputs.eval_limit }}" $EVAL_ARGS
 
       - name: Tune hybrid weights (train queries)
         if: inputs.step == 'tune'

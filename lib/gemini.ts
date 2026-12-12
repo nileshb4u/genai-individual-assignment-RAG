@@ -139,8 +139,26 @@ export function embedQuery(text: string): Promise<number[]> {
 /** Postgres vector literal, e.g. "[0.1,0.2]" (works for vector and halfvec columns). */
 export const toPgVector = (v: number[]) => `[${v.map((x) => x.toFixed(6)).join(",")}]`;
 
+/** Free daily quotas reset at midnight Pacific (08:00 UTC in winter): next reset after `now`. */
+export function nextQuotaReset(now = new Date()): number {
+  const r = new Date(now);
+  r.setUTCHours(8, 0, 0, 0);
+  if (r.getTime() <= now.getTime()) r.setUTCDate(r.getUTCDate() + 1);
+  return r.getTime();
+}
+
+/** Once the chat model's daily quota is used up, calls go straight to the fast model until the reset. */
+let chatQuotaGoneUntil = 0;
+let fallbackEnabled = true;
+/** Evals call this so every answer they score comes from the configured chat model. */
+export function disableChatFallback() {
+  fallbackEnabled = false;
+}
+
 export interface GenOptions {
   model?: "chat" | "fast";
+  /** Throw on chat-model daily quota instead of falling back to the fast model. */
+  noFallback?: boolean;
   temperature?: number;
   system?: string;
 }
@@ -161,7 +179,9 @@ export async function generateJSON<S extends z.ZodTypeAny>(
   schema: S,
   opts: GenOptions = {},
 ): Promise<{ data: z.infer<S>; usage: Usage }> {
-  const model = opts.model === "fast" ? config.gemini.fastModel() : config.gemini.chatModel();
+  const wantsChat = opts.model !== "fast";
+  if (wantsChat && Date.now() < chatQuotaGoneUntil && !opts.noFallback && fallbackEnabled) return generateJSON(prompt, schema, { ...opts, model: "fast" });
+  const model = wantsChat ? config.gemini.chatModel() : config.gemini.fastModel();
   const jsonSchema = z.toJSONSchema(schema) as Record<string, unknown>;
   delete jsonSchema.$schema;
 
@@ -186,6 +206,12 @@ export async function generateJSON<S extends z.ZodTypeAny>(
   try {
     res = await call(true);
   } catch (err) {
+    // Chat model's free daily quota used up: keep answering with the fast model (it has its own quota).
+    if (wantsChat && !opts.noFallback && fallbackEnabled && isDailyQuotaError(err)) {
+      chatQuotaGoneUntil = nextQuotaReset();
+      console.warn(`[gemini] ${model} daily quota used up: falling back to ${config.gemini.fastModel()}`);
+      return generateJSON(prompt, schema, { ...opts, model: "fast" });
+    }
     // Some schema keywords are not supported by every model; fall back to plain JSON mode.
     if (statusOf(err) !== 400) throw err;
     res = await call(false);

@@ -4,10 +4,14 @@ import type { DocKind, Hit } from "./types";
 
 export type Mode = "keyword" | "vector" | "hybrid";
 
+// Keyword weight in hybrid mode, tuned on the train queries (npm run tune): full-text matches on
+// long fact patterns are noisy, so an equal weight drags hybrid below vector-only.
+export const HYBRID_KEYWORD_WEIGHT = Number(process.env.HYBRID_KEYWORD_WEIGHT ?? "0.3");
+
 const weights: Record<Mode, { keywordWeight: number; vectorWeight: number }> = {
   keyword: { keywordWeight: 1, vectorWeight: 0 },
   vector: { keywordWeight: 0, vectorWeight: 1 },
-  hybrid: { keywordWeight: 1, vectorWeight: 1 },
+  hybrid: { keywordWeight: HYBRID_KEYWORD_WEIGHT, vectorWeight: 1 },
 };
 
 export async function search(text: string, emb: number[], kind: DocKind, mode: Mode = "hybrid", k = 40): Promise<Hit[]> {
