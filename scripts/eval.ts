@@ -16,6 +16,7 @@
  *   npm run eval -- --limit 5 --no-generation
  *   npm run eval -- --fresh          # ignore saved results and start over
  *   npm run eval -- --rerun 3,4,5,6  # re-score those systems, keep saved analyses and answers
+ *   npm run eval -- --limit 10 --reanswer  # regenerate answers for the first 10 queries
  */
 import fs from "node:fs";
 import { flag } from "./env";
@@ -157,6 +158,12 @@ async function main() {
   if (rerun.length)
     for (const r of Object.values(saved.results))
       for (const name of Object.keys(r)) if (rerun.some((n) => name.startsWith(`${n}.`))) delete r[name];
+  // --reanswer: regenerate and re-judge answers for the queries in this run (e.g. after a retrieval change).
+  if (flag("reanswer") === "true")
+    for (const q of queries) {
+      delete saved.answers[q.id];
+      for (const name of Object.keys(saved.results[q.id] ?? {})) if (name.startsWith("6.")) delete saved.results[q.id][name];
+    }
   const done = (q: string) =>
     systems.every((s) => saved.results[q]?.[s.name]) && (!withGeneration || Boolean(saved.answers[q]));
   console.log(`Evaluating ${queries.length} held-out queries on ${systems.length} systems (${queries.filter((q) => done(q.id)).length} already done)`);
