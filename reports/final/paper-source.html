@@ -42,7 +42,7 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 </div>
 
 <h1 class="abstract-h">Abstract</h1>
-<p class="abstract">New legal assistants must find precedents connected to a new filing, but they lack the search know-how that experienced researchers have built up, and general-purpose chatbots risk fabricating citations. This paper designs, builds and evaluates <i>Precedent Finder</i>, a retrieval-augmented generation (RAG) assistant whose knowledge base (KB) consists of past search sessions and their outcomes, constructed from the open AILA (Artificial Intelligence for Legal Assistance) dataset of Indian Supreme Court judgments and statutes. Five solution options (training from scratch, fine-tuning, long-context prompting, classic RAG and agentic graph-RAG) were compared against six requirements, and agentic graph-RAG on a pre-trained Gemini model was selected. The system combines query decomposition, hybrid lexical and dense retrieval with reciprocal rank fusion, knowledge-graph expansion over past sessions, corrective relevance grading, schema-constrained generation and a citation verifier. On 33 held-out AILA queries, the full agentic pipeline retrieved precedents best (Recall@10 .37, MRR .49, nDCG@10 .36, against .20, .27 and .15 for keyword search and .31, .46 and .29 for dense retrieval), generated search phrases were rated 4.5 of 5, and no fabricated citation reached the user. However, answers were only 63% claim-faithful and recall stayed below 50%. RAG therefore solves the "getting started" part of the task, estimated at 50–60% of the work, but not exhaustive or authoritative research.</p>
+<p class="abstract">New legal assistants must find precedents connected to a new filing, but they lack the search know-how that experienced researchers have built up, and general-purpose chatbots risk fabricating citations. This paper designs, builds and evaluates <i>Precedent Finder</i>, a retrieval-augmented generation (RAG) assistant whose knowledge base (KB) consists of past search sessions and their outcomes, constructed from the open AILA (Artificial Intelligence for Legal Assistance) dataset of Indian Supreme Court judgments and statutes. Five solution options (training from scratch, fine-tuning, long-context prompting, classic RAG and agentic graph-RAG) were compared against six requirements, and agentic graph-RAG on a pre-trained Gemini model was selected. The system combines query decomposition, hybrid lexical and dense retrieval with reciprocal rank fusion, knowledge-graph expansion over past sessions, corrective relevance grading, schema-constrained generation and a citation verifier. On 33 held-out AILA queries, the full agentic pipeline retrieved precedents best (Recall@10 .37, MRR .49, nDCG@10 .36, against .20, .27 and .15 for keyword search and .31, .46 and .29 for dense retrieval), generated search phrases were rated 4.2–4.5 of 5, and no fabricated citation reached the user. However, answers were only 56–63% claim-faithful and recall stayed below 50%. RAG therefore solves the "getting started" part of the task, estimated at 50–60% of the work, but not exhaustive or authoritative research.</p>
 <p class="keywords"><i>Keywords:</i> retrieval-augmented generation, legal information retrieval, knowledge graph, corrective RAG, AILA, hallucination</p>
 
 <h1>Introduction</h1>
@@ -166,18 +166,18 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 <tr><td>5. + Knowledge graph</td><td class="n">.358</td><td class="n">.289</td><td class="n">.252</td></tr>
 <tr><td>6. + Grading (full)</td><td class="n"><b>.374</b></td><td class="n"><b>.487</b></td><td class="n"><b>.355</b></td></tr>
 </table>
-<p class="tnote"><i>Note.</i> nDCG = nDCG@10. Untuned hybrid R@10 .249 (full .362). Table 4 predates tuning.</p>
+<p class="tnote"><i>Note.</i> nDCG = nDCG@10. Untuned hybrid R@10 .249 (full .362). Table 4 run 1 predates tuning.</p>
 </div>
 <div>
 <p class="tnum">Table 4</p><p class="ttitle">Answer Quality of the Full System (<i>n</i> = 10)</p>
 <table class="apa">
-<tr><th>Measure</th><th class="n">Value</th></tr>
-<tr><td>Claim faithfulness</td><td class="n">.63</td></tr>
-<tr><td>Phrase usefulness (1–5)</td><td class="n">4.5</td></tr>
-<tr><td>Grounded citations before verifier</td><td class="n">100%</td></tr>
-<tr><td>Identifiers removed by verifier</td><td class="n">0</td></tr>
-<tr><td>Latency, mean / p95</td><td class="n">59 s / 74 s</td></tr>
-<tr><td>Tokens per answer, in / out</td><td class="n">15.1k / 2.2k</td></tr>
+<tr><th>Measure</th><th class="n">Run 1</th><th class="n">Tuned</th></tr>
+<tr><td>Claim faithfulness</td><td class="n">.63</td><td class="n">.56</td></tr>
+<tr><td>Phrase usefulness (1–5)</td><td class="n">4.5</td><td class="n">4.2</td></tr>
+<tr><td>Grounded citations</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Ids removed by verifier</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Latency, mean / p95 (s)</td><td class="n">59 / 74</td><td class="n">54 / 79</td></tr>
+<tr><td>Tokens in / out</td><td class="n">15.1k / 2.2k</td><td class="n">12.6k / 1.9k</td></tr>
 </table>
 </div>
 </div>
@@ -188,9 +188,9 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 <table class="apa">
 <tr><th>Claim in H</th><th>Outcome</th><th>Evidence</th></tr>
 <tr><td>Retrieves precedents better than keyword search (R1)</td><td>Supported</td><td>R@10 .37 vs .20; MRR .49 vs .27; statutes .37 vs .07</td></tr>
-<tr><td>Useful search phrases from past sessions (R2)</td><td>Supported</td><td>Usefulness 4.5/5, with session identifiers</td></tr>
+<tr><td>Useful search phrases from past sessions (R2)</td><td>Supported</td><td>Usefulness 4.2–4.5/5, with session identifiers</td></tr>
 <tr><td>No invented citations; traceable answers (R3, R4)</td><td>Supported</td><td>100% grounded; 0 removed; full trace for every answer</td></tr>
-<tr><td>Faithful case explanations</td><td>Partly</td><td>63% of claims supported</td></tr>
+<tr><td>Faithful case explanations</td><td>Partly</td><td>56–63% of claims supported</td></tr>
 <tr><td>Agentic components add value over dense RAG</td><td>Partly</td><td>Full: R@10 .37 vs .31, nDCG .36 vs .29; graph alone lowers MRR</td></tr>
 <tr><td>Fast and inexpensive (R6)</td><td>Partly</td><td>About US$0.01 per answer, but about 60 s</td></tr>
 </table>
@@ -202,7 +202,7 @@ figcaption, .small { font-size: 9.5pt; color: #333; margin-top: 3px; }
 <p><b>Data realism.</b> The session logs are synthetic: they are simulated from real labels and may be cleaner than real behaviour. <b>Coverage.</b> The KB is Supreme Court only, English only, and holds 486 of 2,914 judgments, with no citator to detect overruled precedents. <b>Evaluation.</b> With 33 test queries the confidence intervals are wide, and the same-family LLM judge may inflate scores (Zheng et al., 2023). <b>Quota.</b> When the chat model's free daily quota runs out, the app falls back to the lighter model until the reset, at some cost in answer quality. <b>Latency.</b> Three to five sequential model calls take about 60 s on the free tier; a paid tier with parallel calls would take roughly 10–20 s. <b>Total cost of ownership.</b> The prototype costs nothing to run on free tiers (Gemini API, Supabase, Neo4j Aura, Vercel and GitHub Actions). In production the costs are about 15,000 input and 2,200 output tokens per answer (about US$0.01), paid database and hosting tiers (tens of US dollars a month each), a full-corpus embedding run, and human review, which is the largest real cost. <b>Privacy.</b> Free-tier API traffic may be used by the provider, which is acceptable for public judgments but not for client filings; production requires an enterprise endpoint with no data retention.</p>
 
 <h1>Conclusion</h1>
-<p>This study compared five ways of building a legal-research assistant and selected agentic, graph-augmented RAG over a session-log KB built from the AILA dataset. The resulting system was implemented end to end and demonstrated live (Appendix A) and evaluated against expert labels. The hypothesis is <b>supported for the "getting started" task the sample query describes</b>: the full agentic pipeline nearly doubles keyword-search recall and beats dense retrieval at the top of the ranking, generated search phrases are rated highly useful, and no fabricated citation reached the user. It is <b>not supported for complete, authoritative research</b>: recall stays near 50%, about a third of explanatory claims were unsupported, and the gain from the agentic add-ons over plain dense retrieval is modest. GenAI can therefore <i>partly</i> perform this task (about 50–60%), as a fast, traceable first pass that a trained assistant verifies. Three steps would most improve the system: embedding every chunk, adding a fine-tuned legal reranker, and growing the graph with real, consented search logs.</p>
+<p>This study compared five ways of building a legal-research assistant and selected agentic, graph-augmented RAG over a session-log KB built from the AILA dataset. The resulting system was implemented end to end and demonstrated live (Appendix A) and evaluated against expert labels. The hypothesis is <b>supported for the "getting started" task the sample query describes</b>: the full agentic pipeline nearly doubles keyword-search recall and beats dense retrieval at the top of the ranking, generated search phrases are rated highly useful, and no fabricated citation reached the user. It is <b>not supported for complete, authoritative research</b>: recall stays near 50%, 37–44% of explanatory claims were unsupported, and the gain from the agentic add-ons over plain dense retrieval is modest. GenAI can therefore <i>partly</i> perform this task (about 50–60%), as a fast, traceable first pass that a trained assistant verifies. Three steps would most improve the system: embedding every chunk, adding a fine-tuned legal reranker, and growing the graph with real, consented search logs.</p>
 
 <h1 class="refs-h">References</h1>
 <div class="refs">
