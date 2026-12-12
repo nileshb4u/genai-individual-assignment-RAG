@@ -38,24 +38,25 @@
 
 <h1>Precedent Finder: an agentic RAG assistant for legal precedent research</h1>
 <div class="meta">Generative AI: Pre-Trained Models, Assignment 1 &nbsp;·&nbsp; Job: <b>Legal assistant</b> &nbsp;·&nbsp; Task: <i>for a new case, find connected / similar past cases</i><br>
-Live app: genai-individual-assignment-rag.vercel.app &nbsp;·&nbsp; Code: github.com/nileshb4u/genai-individual-assignment-RAG</div>
+Knowledge base: <b>AILA dataset</b> (Artificial Intelligence for Legal Assistance, FIRE 2019/2020) &nbsp;·&nbsp; Live app: genai-individual-assignment-rag.vercel.app &nbsp;·&nbsp; Code: github.com/nileshb4u/genai-individual-assignment-RAG</div>
 
 <h2>1. Problem statement</h2>
 <p><b>User and task.</b> A newly hired legal assistant at an Indian law firm receives a new filing and must find <i>connected or similar past cases</i> (precedents) and the statutes that apply. Experienced researchers know which phrases, sections and angles work; new joiners do not, and waste hours on broad or misdirected searches.</p>
-<p><b>Knowledge base (given).</b> <i>Logs of past search sessions and their outcomes</i>: what experienced researchers searched, which results they marked relevant, the dead ends they hit, and their notes, together with the judgments and statutes those sessions led to.</p>
+<p><b>Knowledge base (given).</b> <i>Logs of past search sessions and their outcomes</i>: what experienced researchers searched, which results they marked relevant, the dead ends they hit, and their notes, together with the judgments and statutes those sessions led to. <b>In this solution the KB is built from the open AILA dataset</b> (Section 2).</p>
 <p><b>Sample query (given).</b> <i>"I have no idea how to find related cases for this filing. Can you help me get started, with some search phrases?"</i> The query comes with the filing text.</p>
 <p><b>Requirements derived from the task.</b> (R1) Retrieve analogous precedents from facts written in lay language. (R2) Suggest search phrases learned from past sessions. (R3) <b>Never invent a case or citation</b>, since a fabricated precedent is a professional-conduct failure. (R4) Show why each item was recommended (traceability). (R5) Stay current as new judgments and sessions arrive. (R6) Answer within about a minute, at a low running cost.</p>
 <div class="callout"><b>Working hypothesis (H).</b> A pre-trained LLM, used with retrieval-augmented generation over the session-log KB, can do most of this task: retrieving relevant precedents clearly better than keyword search, suggesting useful search phrases, and citing only real sources. Section 6 tests H against measured results.</div>
 
 <h2>2. Knowledge base and sample query format</h2>
+<div class="callout"><b>Knowledge base used: the AILA dataset</b> (Artificial Intelligence for Legal Assistance), released by the FIRE 2019 and 2020 shared tasks on precedent and statute retrieval for Indian law and publicly available on figshare. Every judgment, statute, query and relevance label in this solution comes from AILA; the search-session logs are derived from AILA queries and AILA relevance labels.</div>
 <p>No public corpus of real paralegal search logs exists, so the KB is built on <b>AILA (FIRE 2019/2020)</b>, the open Indian Supreme Court benchmark for precedent and statute retrieval. It contains 2,914 judgments (C1…C2914), 197 statutes (S1…S197), 50 real fact-pattern queries and expert relevance labels, which serve as the <i>outcomes</i> of past research. Search-session logs are <b>generated from real queries and real labels</b>: each simulated session ends with exactly the cases experts judged relevant. Queries are split 70/30 by a fixed hash (16 train, 34 test). Only train queries become sessions and graph edges, so the evaluation never sees its own answers (no leakage).</p>
 <table>
-<tr><th>KB component</th><th>Format (one record)</th><th class="n">Loaded (free tier)</th></tr>
-<tr><td>Judgments</td><td><code>C123.txt</code>: full text, chunked at 1,800 characters with a 200-character overlap; provisions extracted ("Section 304B IPC")</td><td class="n">486 (186 gold + 300 others)</td></tr>
-<tr><td>Statutes</td><td><code>S45.txt</code>: title + section text</td><td class="n">197</td></tr>
-<tr><td><b>Search-session logs</b></td><td>JSON: level (junior / associate / senior), 3–7 search steps (query, filters, results, marked relevant, note), dead ends, time spent, expert note</td><td class="n">48 (3 per train query)</td></tr>
-<tr><td>Queries + outcomes</td><td><code>AILA_Q7||&lt;facts&gt;</code>; outcome labels <code>AILA_Q7 Q0 C12 1</code></td><td class="n">50</td></tr>
-<tr><td>Knowledge graph</td><td>Case, Statute, Issue, Provision, Phrase, Session, Query, Chunk, Answer nodes</td><td class="n">486 / 197 / 782 / 257 / 179 / 48 / 50</td></tr>
+<tr><th>KB component</th><th>Source</th><th>Format (one record)</th><th class="n">Loaded (free tier)</th></tr>
+<tr><td>Judgments</td><td>AILA <code>Object_casedocs</code></td><td><code>C123.txt</code>: full text, chunked at 1,800 characters with a 200-character overlap; provisions extracted ("Section 304B IPC")</td><td class="n">486 (186 gold + 300 others)</td></tr>
+<tr><td>Statutes</td><td>AILA <code>Object_statutes</code></td><td><code>S45.txt</code>: title + section text</td><td class="n">197</td></tr>
+<tr><td><b>Search-session logs</b></td><td>Generated from AILA train queries + labels</td><td>JSON: level (junior / associate / senior), 3–7 search steps (query, filters, results, marked relevant, note), dead ends, time spent, expert note</td><td class="n">48 (3 per train query)</td></tr>
+<tr><td>Queries + outcomes</td><td>AILA <code>Query_doc.txt</code>, <code>relevance_judgments_*.txt</code></td><td><code>AILA_Q7||&lt;facts&gt;</code>; outcome labels <code>AILA_Q7 Q0 C12 1</code></td><td class="n">50</td></tr>
+<tr><td>Knowledge graph</td><td>Built from all of the above</td><td>Case, Statute, Issue, Provision, Phrase, Session, Query, Chunk, Answer nodes</td><td class="n">486 / 197 / 782 / 257 / 179 / 48 / 50</td></tr>
 </table>
 <div class="two">
 <pre>{ "id": "SES-AILA_Q7-2", "level": "associate",
