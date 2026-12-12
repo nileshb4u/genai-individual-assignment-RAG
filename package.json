@@ -14,6 +14,7 @@
     "graph": "tsx scripts/build-graph.ts",
     "sessions": "tsx scripts/generate-sessions.ts",
     "eval": "tsx scripts/eval.ts",
+    "tune": "tsx scripts/tune.ts",
     "keepalive": "tsx scripts/keepalive.ts",
     "models": "tsx scripts/list-models.ts",
     "fetch-aila": "tsx scripts/fetch-aila.ts"
